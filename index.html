@@ -459,11 +459,10 @@
   /* ---------- footer ---------- */
   .site-footer{
     border-top:1px solid var(--line);
-    padding:48px var(--edge) 32px;
-    display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px;
+    padding:40px var(--edge) 24px;
+    display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:20px 32px;
   }
   .footer-lede{max-width:34ch;}
-  .footer-lede .brand-name{display:block;margin-bottom:12px;}
   .footer-lede p{color:var(--ink-soft);line-height:1.6;}
   .footer-contact{display:flex;flex-direction:column;gap:12px;}
   .footer-contact a,.footer-social a{text-decoration:none;transition:color var(--t);}
@@ -996,11 +995,9 @@
 
 <footer class="site-footer">
   <div class="footer-lede">
-    <span class="brand-name">MATTHEW CASH</span>
     <p>Based in Oxford, available for brand films and content work worldwide.</p>
   </div>
   <div class="footer-contact">
-    <a href="mailto:matthew@cashcreative.com">matthew@cashcreative.com</a>
     <div class="footer-social">
       <a href="#">Instagram</a>
       <a href="#">Vimeo</a>
@@ -1009,10 +1006,6 @@
 </footer>
 <div class="footer-bottom">
   <span>© 2026 Matthew Cash. All rights reserved.</span>
-  <button class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false">
-    <svg class="icon-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="4"/><path d="M10 1.2v2.4M10 16.4v2.4M3.5 3.5l1.7 1.7M14.8 14.8l1.7 1.7M1.2 10h2.4M16.4 10h2.4M3.5 16.5l1.7-1.7M14.8 5.2l1.7-1.7"/></svg>
-    <svg class="icon-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17.3 11.5A7.3 7.3 0 018 2.2a6.3 6.3 0 109.3 9.3z"/></svg>
-  </button>
 </div>
 
 <div class="modal" id="videoModal" aria-hidden="true">
