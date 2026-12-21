@@ -682,105 +682,6 @@
     .site-header .theme-toggle{margin:0 -.5em 0 .1em;}
     .nav-panel{left:0;right:0;width:auto;box-shadow:0 1px 0 var(--line);}
   }
-
-  /* =====================================================================
-     Below the reel: the same words, carried by your own footage. Stills
-     open inside the headline, the approach is read beside a picture that
-     changes with each step, social videos sit in a dark screening band
-     with the one in focus brought forward, and a small fan of social
-     stills sits above Let's Talk!
-     ===================================================================== */
-  .intro h1 .pill{display:none;}
-  .intro.has-pills h1 .pill{
-    position:relative;display:inline-block;width:1.9em;height:.78em;margin-left:.2em;vertical-align:-.02em;
-    border-radius:999px;overflow:hidden;background:var(--stage);
-    clip-path:inset(0 50% 0 50% round 999px);transition:clip-path 1.1s cubic-bezier(.2,.7,.2,1);
-  }
-  .intro.has-pills h1 .pill img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.35);transition:transform 1.8s cubic-bezier(.2,.7,.2,1);}
-  .intro.has-pills h1 .pill + .pill{transition-delay:.12s;}
-  .intro.pills-in h1 .pill{clip-path:inset(0 0 0 0 round 999px);}
-  .intro.pills-in h1 .pill img{transform:none;}
-  .intro h1 .pill--play::after{
-    content:"";position:absolute;inset:0;margin:auto;width:.36em;height:.36em;border-radius:50%;
-    border:1px solid var(--on-photo);background:var(--glass) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 14'%3E%3Cpath d='M0 0l12 7-12 7z' fill='white'/%3E%3C/svg%3E") 58% 50% / 32% no-repeat;
-  }
-
-  .approach-flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start;}
-  .approach-media-wrap{position:sticky;top:calc(var(--hdr,56px) + 32px);z-index:2;}
-  .approach-media{position:relative;margin:0;aspect-ratio:5 / 4;max-height:calc(100vh - var(--hdr,56px) - 64px);border-radius:14px;overflow:hidden;background:var(--night);}
-  .approach-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.07);transition:opacity .8s ease,transform 1.6s cubic-bezier(.2,.7,.2,1);}
-  .approach-media img:first-of-type{opacity:1;transform:none;}
-  .js-steps .approach-media img{opacity:0;transform:scale(1.07);}
-  .js-steps .approach-media img.is-active{opacity:1;transform:none;}
-  .approach-media img:not([src]){display:none;}
-  .approach-cap{
-    position:absolute;left:14px;bottom:14px;z-index:1;display:inline-flex;align-items:center;gap:10px;
-    padding:6px 14px 6px 6px;border-radius:999px;background:rgb(20 19 17 / .58);
-    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#FBFAF7;font-size:13px;font-weight:600;letter-spacing:.01em;
-  }
-  .approach-cap-num{display:grid;place-items:center;min-width:28px;height:28px;padding:0 7px;border-radius:999px;background:#E2AA4A;color:#171614;font-size:11px;font-weight:700;letter-spacing:.04em;font-variant-numeric:tabular-nums;}
-  .approach-flow .approach-grid{display:flex;flex-direction:column;gap:0;}
-  .approach-flow .approach-item{display:flex;flex-direction:column;justify-content:flex-start;min-height:clamp(240px,42vh,400px);padding-block:30px;border-top:1px solid var(--line);}
-  .approach-flow .approach-item:first-child{border-top:0;padding-top:4px;}
-  .approach-flow .approach-icon{margin-bottom:20px;}
-  .approach-flow .approach-item h3{display:flex;align-items:baseline;gap:12px;margin:0 0 10px;font-size:clamp(24px,2.3vw,32px);font-weight:500;letter-spacing:-.015em;line-height:1.15;}
-  .approach-flow .approach-num{font-size:13px;font-weight:600;letter-spacing:.06em;}
-  .approach-flow .approach-item p{max-width:34ch;font-size:clamp(16px,1.25vw,18px);line-height:1.55;}
-  .js-steps .approach-flow .approach-item{opacity:.28;transition:opacity .5s ease;}
-  .js-steps .approach-flow .approach-item.is-active{opacity:1;}
-
-  .work{--tile:clamp(210px,21vw,280px);--band-accent:#E2AA4A;margin-top:clamp(72px,9vw,128px);padding:clamp(56px,7vw,96px) 0 clamp(44px,5vw,72px);background:var(--film-base);color:var(--bg);}
-  :root[data-theme="dark"] .work{--band-accent:#935A0E;}
-  .work .section-head{padding-inline:var(--edge);}
-  .work .section-head h2{color:var(--bg);}
-  .work .scroll-btn{color:var(--bg);border-color:rgb(var(--bg-rgb) / .32);}
-  .work .scroll-btn:hover{border-color:var(--bg);}
-  .work .work-grid{gap:18px;padding:14px calc(50% - var(--tile) / 2) 10px;}
-  .work .work-video{width:var(--tile);scroll-snap-align:center;border-radius:12px;transition:transform .55s cubic-bezier(.2,.7,.3,1),opacity .55s ease;}
-  .js-focus .work .work-video{transform:scale(.86);opacity:.4;}
-  .js-focus .work .work-video.is-active{transform:none;opacity:1;}
-  .work-caption{display:flex;justify-content:center;align-items:baseline;gap:14px;min-height:1.6em;margin:24px var(--edge) 0;color:var(--bg);}
-  .work-cap-title{font-size:clamp(17px,1.5vw,21px);font-weight:500;letter-spacing:-.01em;}
-  .work-cap-count{font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--band-accent);font-variant-numeric:tabular-nums;}
-
-  .contact-note{padding-block:clamp(96px,11vw,160px);}
-  .contact-note h2{font-size:clamp(36px,4.6vw,64px);}
-  .talk-fan{position:relative;width:clamp(220px,24vw,300px);aspect-ratio:300 / 203;margin:0 auto clamp(26px,3vw,40px);}
-  .talk-fan img{
-    position:absolute;left:50%;bottom:0;width:38%;height:auto;aspect-ratio:9 / 16;object-fit:cover;border-radius:10px;
-    border:3px solid var(--bg);box-shadow:0 18px 30px -16px var(--drop);transform-origin:50% 100%;transform:translateX(-50%);
-    transition:transform 1.1s cubic-bezier(.2,.7,.2,1) .3s;
-  }
-  .talk-fan img:not([src]){display:none;}
-  .talk-fan img:nth-child(2){z-index:1;}
-  .contact-note.is-visible .talk-fan img:nth-child(1){transform:translateX(-116%) rotate(-11deg);}
-  .contact-note.is-visible .talk-fan img:nth-child(2){transform:translateX(-50%) translateY(-7%);}
-  .contact-note.is-visible .talk-fan img:nth-child(3){transform:translateX(16%) rotate(11deg);}
-  .talk-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:clamp(26px,3vw,40px);}
-  .contact-note .talk-btn{
-    display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;
-    border:1px solid var(--line-strong);background:none;color:var(--ink);cursor:pointer;text-decoration:none;
-    font:inherit;font-size:var(--fs-label);font-weight:600;letter-spacing:var(--track-caps);text-transform:uppercase;
-    transition:background-color var(--t),border-color var(--t),color var(--t);
-  }
-  .contact-note .talk-btn svg{width:14px;height:10px;transition:transform var(--t);}
-  .contact-note .talk-btn:hover{border-color:var(--ink);color:var(--ink);}
-  .contact-note .talk-btn:hover svg{transform:translateX(4px);}
-  .contact-note .talk-btn--solid{background:var(--ink);border-color:var(--ink);color:var(--bg);}
-  .contact-note .talk-btn--solid:hover{background:var(--accent);border-color:var(--accent);color:var(--bg);}
-  .contact-note .talk-btn.is-done{border-color:var(--accent);color:var(--accent);}
-
-  @media (max-width:899px){
-    .approach-flow{grid-template-columns:minmax(0,1fr);gap:0;}
-    .approach-media-wrap{top:var(--hdr,56px);padding:10px 0 14px;background:var(--bg);}
-    .approach-media-wrap::after{content:"";position:absolute;left:0;right:0;top:100%;height:28px;background:linear-gradient(var(--bg),rgb(var(--bg-rgb) / 0));pointer-events:none;}
-    .approach-media{aspect-ratio:16 / 10;max-height:none;}
-    .approach-flow .approach-item{min-height:34vh;padding-block:24px;}
-    .approach-flow .approach-item:first-child{padding-top:20px;}
-  }
-  @media (max-width:680px){
-    .work{--tile:62vw;}
-  }
 </style>
 <noscript><style>
   .preloader{display:none;}
@@ -892,7 +793,7 @@
   </section>
 
   <section class="hero-copy intro">
-    <h1>Video<span class="pill pill--play" aria-hidden="true"><img alt="" data-from="film:Montreal 5.0"></span> that makes your brand<span class="pill" aria-hidden="true"><img alt="" data-from="work:Fire Tree Chocolates"></span> impossible to ignore.</h1>
+    <h1>Video that makes your brand impossible to ignore.</h1>
     <p class="lede">I create films that capture what makes your brand worth talking about.</p>
   </section>
 
@@ -901,16 +802,6 @@
       <h2>My Approach</h2>
       <span class="approach-line"></span>
     </div>
-    <div class="approach-flow">
-      <div class="approach-media-wrap">
-        <figure class="approach-media" aria-hidden="true">
-          <img alt="" data-from="film:St Giles Gin">
-          <img alt="" data-from="film:Hinterland 2.0">
-          <img alt="" data-from="flat">
-          <img alt="" data-from="film:Global 1.0">
-          <figcaption class="approach-cap"><span class="approach-cap-num">01</span><span class="approach-cap-title">Creativity</span></figcaption>
-        </figure>
-      </div>
     <div class="approach-grid">
       <div class="approach-item">
         <span class="approach-icon" aria-hidden="true" style="--w:85;--h:120;--icon:url(data:image/webp;base64,UklGRuoKAABXRUJQVlA4TN4KAAAvVMAdEBVZurZtkSQlWtLKq8u93Zupwd3d3d3d3WqHu61YsXS3lTv8Al9x+Bm5KMv4YmT7oH2mTuCWhUP3rHB9cXux0cDd3V3ifIfZNYFb4O4OgTsvDkXgI4FLcxJ3+XCLkAAAYNlIN51t27Zt27Zt27Ztm2/btm1/sTYTgCWbFqGHuCWSReo9tyiLEUIWmTBwMiQOEyL07mHdldTGtKebjbMts3/cz97zboPeROIci0gAzsy4Dv3ZqY2TjRez73P/cyANxoDRoLRg6Rtk3p+1YWpW+toMj88MgLQztAaOwr5Gr/bJypcZMApYgNnCLdSCEwtKEi9gZv9jla/bZtcQcCBuQJN6WgObUu1sq3w1FjB7iUXl3n7kc2838ZiHK9+3929YF9BaLYtAwHqNmpayKHNiIcylNLX2edWxztGpNe05jfH1kfdvz51a+4drXn2FYWYvYc7g9XtrtQZIFNLA5uVbp//LQZE5BSoftw3PDtqswlmYMNCnLzUnsH2g6uEC5sTCeEHT+gY0AIukDCFPmVSU+81xwlHZp9aBdVrlGQBAk0XumzQA5OnXadbRU/4u4sTlHNLVcHxmGDWEsFHV2vMRFzmqfjolu4cfABktGKhoQwAOyTUtpeZ+iRP2q++sxxhaFBCNmeHLcOhy+acpOSdhAYgEhRQi4K7TE1/gBwln0MkZgLZNC9pbh3kUzF7b6M5EACMovBCwH672tjTOQ0GpbWwetE0aeXLzXOSGXPF6De6AEdgrBKzdouoBW6jn1x7aLwe0LVoOzzBuxw9dv35/uyIggf1i0MPZvBC5CVdf3BsPtA2i8+Rxuxy6pdauPAEGahLQVZ4CccKVF/fHJrpgQmie9Ydcb2I+tIaqQpgd78VDXHOQJ5EUyqCtIQotNAWmZ8AI1BWDOeFePArx24ZgCkSY5V+y0DDqKoIRKG1RMCshBSw0jCYkgQqisWHp7M849Jv6YaD6e9FW6YduBlq3BnQBhPLE2lM8wuNOPJBEOTFoWONRMFfdOC0dyeAIk1L8oSD3adtC0FBfy3fKXwQjfmcpaFBaXp/9EYelmd6YCycSFrUatlA3828TMqIHQ2ga4iI3LMDAmQYtA5zw5UGDINmoYgZ245dvRUS0Q7TePXf2Y+ylsLXpgAaBpgku+u1lMHCqwcT00aDIdcuD0NiSxIXjIPf+hSKOETkcU/nLwE3Dm5SHHohBRwUX/dYyGDjXoCvLL3JbE8wABGeir3jCQfbX60U7SGSnvLlvAZe/Oh4TpD9Ct3UptEDDLAhOJjSPsgWXuh1A/VlktHQHSWkRJ3HWXFmD7ViQBM2DMP0I8uSq+8zlbw/LAnGU4DSMFa+YKx7naSF99RCxIeUM1eWmGRCcTWiaZDeDrU8Nxb4MpkVE1v9oUjSMwwwmR0YW5E+NhumvpYfdNL4hdfQQHVbEhtVGXG7q609Qf5y58u3hmSEOE6xU+Ya57iSkD8HC6qfMNWchcLqg5gxz5bNj00H62oVg6jdz/TTIcYSbM6d/70QIulcR21bNYS5Pa4BxnMFt2H3H21DsNRfrM8yCkKfmLSaszOEfH4O5vQgzLReE3JmymNCZzOGCp4L6arcbTkaB9qjFhL/6yfAy/U2wSYGEO+IXEzoSOPGmWPc1F2sy/VjIkzIXEx7A4cfWboK5vYrYgnYOWCjPKF9MmF7Nbg7fsiaKfe1cevmA2/sWAwiNYxyk/+1cDLqXYMdsmY/M1XvQjhNUn2KueHkLSF9XrrvGXHvvgRCHCVY6N3PdKQj6JIxb5ODCWxKFdlgR69dM4S639MH0ZTCfk+E1OIIcZuRXkQVF08P6I3TbDFsIt9daNMZhGvUbbGEZZNNy6CH2JbjES5lrLl5ZnCUYyv0IuOr6bwX9atTtc7zUfBQdZTAlPLIgbq+B6c9gUpJ/N78zD8ZRGrXH2E1h69KE7k9j62LZ/zFX3XqgOIlk3RopqstP/63GADXqdjgc7raxaMhJaBxhC4omxcIMxGC2e8mCuW4P2jlarpj9GwdlH3rYRQYisrDyfuClsHXqgRxDaOnlIrdVwWDABhPjIgvmVzpHyyYkM3/d+IfbEBA9MJGTMZQ/C7wUWMQc5BBC4yQXubUBhEESxsdECVdf+C2JIwhr00lR3Tj3ZUj0YEQvrLrDYTQlFOQEIXyLE78rHwaDJsxxLYVB+ZtHau0AwkyfUhhc41DMWgYHQu0BJ9zaDqOe6KMzVjwNwtJ0fxAKqLERpTTkusULgpQjdJT7CVefBKGghPY6P+HqSw8kUUzL5iWzf1wLTaNr0SqU6IXlT4LQH58NUoxQv8wJNw2AUGDCHIexwHMzfzYhA60UYRHbYS/OfR7SulAwaJjiUTDXHr0yWQSFROdpq25z4k9IBqHgWu+e+xFxGE2MBylE6MqKEv5snkxSOBjctRS6P9yMuGhltGxD+IexNxZfgzkIdhLqV3mI67ZByhAapjlhDYKtFlG2LZT9EoelqcEwihD+OBZ48Q+3IiLaHhj8LArj3Med8mpRQihP+Swn/vgcEOwmLM0WxP8HKUGYmBol/KGFWmzTstQrXC8F1mgGUkDL9gWzX2MLHe62sWgI9ht0FfgJV92YpxUgNI5zwg2LICgotPBDnESTE0G2EdZqlMI9N/Nr82KiVQBhUau7e0H5mx5WLbblSbfgxF8NBDUJ9Wuc+F1ZsMg2ESbHRwk//rR0WhTR8vPnecEjHklG22n0rnjuE1tIqdsBBFUJjYtc9DsqYHdTHydcvw6Cspo2IJv5Ecepfz+u3bK1duMiY6hxkP2wcTHSCuEwvDX3glEY2x7EQc21g/NAHY2tS1Y/5di1j92Yq579DVoR0fOqL7LHo0Hmf+UHeys/3iz7N2KPnz5PixoWGZOjIgsO0tC0rL/tleORu2G39f2fmp55lyCJXg+jhkbtqcAbi83xgYpXfo0XfBlaCcGBOTNfmGtP4r1a7NbvxbmZ3/9tiAo9ROxDouxvwJN68gSC/XTlO3Lwz/koqrEX8X8GPKVHkc9y8M/nqdIjmvvN3DEKJfAx5mU+r4bgZAy5l8wVt39LYpvQb5dl/v98iArQaFgNwtJMH1i0WuzVj8RzSmHwA2goaTDDrRQG99moDuy/9n2CsPRrGDWgf1t7mkchvMzEkq3JnIHtFKynZS38Te7/j4cswyP85d9qqIINyryZR5hzcMWb8jd2fvvDzCP85udDGWisWb/iJf/PZbvd//Fr3wYNdQk7EWpZGoXHgU1B/PEnPwUElR+JyQm+x/WXW3ea91v2Cv3jC52PPX9yAh4JpenKP+B45R5+2HnHlWP+wZVJLUHbIebap3lGTbrQpFf7KPO/IGpptBxmrnmSZ4Cg0IKLfpF5eWjVWjaZz3pQdlu+dFbmli3VDOo7fe/ua9cWKhjJs+7u+Y1dMKrNDo4syO8qhCmYwYp+MZqvmsZmRFaOueLhQi0FEr3wIxyvvDlhaLVAGLfGSXR5rIFSoPtgSlyU8D9AUO4nw178q61I4ZGmkI/E37KfY294jWbqQeOyPArmylvbF0NhdyxacYuH+EfQUE+2JJr9ziNc9rGjclxEfXR91GDPed/b3JtHOPP9AuIAEFbncmNOmKNCMid843OA4ERCt3fuJ3NSLGTC/I1uHxCcSdi0YvNi2Z8U8KPB+971m5Y2pQSCUwnYiXindca+zH7wr1npWgDBuVqj0FrD0T1EKmwRSx4B)"></span>
@@ -932,7 +823,6 @@
         <h3><span class="approach-num">04.</span> Reach</h3>
         <p>I create work that informs, inspires and gets your brand seen.</p>
       </div>
-    </div>
     </div>
   </section>
 
@@ -986,7 +876,6 @@
         <span class="play-dot"><svg viewBox="0 0 12 14" fill="currentColor"><path d="M0 0l12 7-12 7V0z"/></svg></span>
       </button>
     </div>
-    <p class="work-caption" aria-live="polite"><span class="work-cap-title"></span><span class="work-cap-count"></span></p>
   </section>
 
   <section class="services" id="services">
@@ -1099,13 +988,8 @@
   </section>
 
   <section class="contact-note" id="contact">
-    <div class="talk-fan" aria-hidden="true"><img alt="" data-from="work:We Are Rare Tea"><img alt="" data-from="work:Hoxton"><img alt="" data-from="work:The Holton"></div>
     <h2>Let's Talk!</h2>
     <p>Email me at <a href="mailto:matthew@cashcreative.com">matthew@cashcreative.com</a></p>
-    <div class="talk-actions">
-      <a class="talk-btn talk-btn--solid" href="enquire.html#help">Start an enquiry <svg viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 5h12M8.5 1.2L12.5 5l-4 3.8"/></svg></a>
-      <button class="talk-btn" type="button" id="copyEmail" data-email="matthew@cashcreative.com">Copy email</button>
-    </div>
   </section>
 </main>
 
@@ -1166,10 +1050,10 @@
   // social content wheel prev/next
   var workWheel = document.getElementById('workGrid');
   document.getElementById('workPrev').addEventListener('click', function(){
-    workWheel.scrollBy({left:-(function(){var t=workWheel.querySelector('.work-video');return t?t.offsetWidth+(parseFloat(getComputedStyle(workWheel).columnGap)||16):440;})(),behavior:'smooth'});
+    workWheel.scrollBy({left:-440,behavior:'smooth'});
   });
   document.getElementById('workNext').addEventListener('click', function(){
-    workWheel.scrollBy({left:(function(){var t=workWheel.querySelector('.work-video');return t?t.offsetWidth+(parseFloat(getComputedStyle(workWheel).columnGap)||16):440;})(),behavior:'smooth'});
+    workWheel.scrollBy({left:440,behavior:'smooth'});
   });
 
   // vimeo modal
@@ -2173,126 +2057,6 @@
     var _st = document.getElementById("filmStage");
     if (_st) _st.className = _st.className.replace("is-intro", "");
   }
-</script>
-
-<script>
-  // below the reel: stills inside the headline, the approach read beside a changing picture, the social video in focus, and the email copy button
-  (function(){
-    var root = document.documentElement;
-    var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    var header = document.getElementById('siteHeader');
-    function setHdr(){ if (header) root.style.setProperty('--hdr', header.offsetHeight + 'px'); }
-    setHdr();
-    window.addEventListener('resize', setHdr);
-
-    // the pictures reuse the stills already on the page, so nothing is stored twice
-    function still(key){
-      var el = null, t = key.slice(key.indexOf(':') + 1);
-      if (key === 'flat') el = document.querySelector('.film-flat img');
-      else if (key.indexOf('film:') === 0) el = document.querySelector('.film-item[data-title="' + t + '"] img');
-      else if (key.indexOf('work:') === 0) el = document.querySelector('.work-video[data-title="' + t + '"] img');
-      return el ? el.getAttribute('src') : null;
-    }
-    document.querySelectorAll('img[data-from]').forEach(function(img){
-      var src = still(img.getAttribute('data-from'));
-      if (src) img.setAttribute('src', src);
-    });
-
-    var intro = document.querySelector('.intro');
-    if (intro) {
-      var pills = intro.querySelectorAll('.pill img'), ok = pills.length > 0;
-      pills.forEach(function(i){ if (!i.getAttribute('src')) ok = false; });
-      if (ok) {
-        intro.classList.add('has-pills');
-        if (reduce || !('IntersectionObserver' in window)) intro.classList.add('pills-in');
-        else {
-          var pio = new IntersectionObserver(function(en){ if (en[0].isIntersecting) { intro.classList.add('pills-in'); pio.disconnect(); } }, { threshold: 0.6 });
-          pio.observe(intro.querySelector('h1'));
-        }
-      }
-    }
-
-    var flow = document.querySelector('.approach-flow');
-    if (flow) {
-      var steps = flow.querySelectorAll('.approach-item'), shots = flow.querySelectorAll('.approach-media img');
-      var capNum = flow.querySelector('.approach-cap-num'), capTitle = flow.querySelector('.approach-cap-title');
-      var active = -1, stepQueued = false;
-      var setStep = function(i){
-        if (i === active) return;
-        active = i;
-        for (var k = 0; k < steps.length; k++) {
-          steps[k].classList.toggle('is-active', k === i);
-          if (shots[k]) shots[k].classList.toggle('is-active', k === i);
-        }
-        var n = steps[i].querySelector('.approach-num'), h = steps[i].querySelector('h3');
-        if (capNum && n) capNum.textContent = n.textContent.replace(/\D/g, '');
-        if (capTitle && h) capTitle.textContent = h.textContent.replace(/^\s*\d+\.?\s*/, '');
-      };
-      var pick = function(){
-        stepQueued = false;
-        var line = window.innerHeight * (window.innerWidth < 900 ? 0.66 : 0.5), best = 0, bestD = 1e9;
-        for (var k = 0; k < steps.length; k++) {
-          var r = steps[k].getBoundingClientRect();
-          var d = r.top > line ? r.top - line : (r.bottom < line ? line - r.bottom : 0);
-          if (d < bestD) { bestD = d; best = k; }
-        }
-        setStep(best);
-      };
-      root.classList.add('js-steps');
-      setStep(0);
-      window.addEventListener('scroll', function(){ if (!stepQueued) { stepQueued = true; requestAnimationFrame(pick); } }, { passive: true });
-      window.addEventListener('resize', pick);
-      pick();
-    }
-
-    var grid = document.getElementById('workGrid');
-    if (grid) {
-      var tiles = grid.querySelectorAll('.work-video');
-      var capT = document.querySelector('.work-cap-title'), capC = document.querySelector('.work-cap-count');
-      var cur = -1, focusQueued = false;
-      var focus = function(){
-        focusQueued = false;
-        var r = grid.getBoundingClientRect(), mid = r.left + r.width / 2, best = 0, bd = 1e9;
-        for (var k = 0; k < tiles.length; k++) {
-          var b = tiles[k].getBoundingClientRect(), d = Math.abs(b.left + b.width / 2 - mid);
-          if (d < bd) { bd = d; best = k; }
-        }
-        if (best === cur) return;
-        cur = best;
-        for (var j = 0; j < tiles.length; j++) tiles[j].classList.toggle('is-active', j === best);
-        if (capT) capT.textContent = tiles[best].getAttribute('data-title') || '';
-        if (capC) capC.textContent = (best + 1) + ' / ' + tiles.length;
-      };
-      root.classList.add('js-focus');
-      var first = tiles[Math.min(tiles.length - 1, window.innerWidth >= 900 ? 2 : 1)];   // start a little way in, so videos sit on both sides of the one in focus
-      if (first) {
-        var gr = grid.getBoundingClientRect(), fr = first.getBoundingClientRect();
-        grid.scrollTo({ left: grid.scrollLeft + (fr.left + fr.width / 2) - (gr.left + gr.width / 2), behavior: 'instant' });
-      }
-      grid.addEventListener('scroll', function(){ if (!focusQueued) { focusQueued = true; requestAnimationFrame(focus); } }, { passive: true });
-      window.addEventListener('resize', focus);
-      focus();
-    }
-
-    var copyBtn = document.getElementById('copyEmail');
-    if (copyBtn) copyBtn.addEventListener('click', function(){
-      var email = copyBtn.getAttribute('data-email'), label = 'Copy email';
-      var done = function(){
-        copyBtn.textContent = 'Copied';
-        copyBtn.classList.add('is-done');
-        setTimeout(function(){ copyBtn.textContent = label; copyBtn.classList.remove('is-done'); }, 1800);
-      };
-      var fallback = function(){
-        var t = document.createElement('textarea');
-        t.value = email; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;left:-9999px';
-        document.body.appendChild(t); t.select();
-        var ok2 = false; try { ok2 = document.execCommand('copy'); } catch (e) {}
-        t.remove();
-        if (ok2) done(); else window.location.href = 'mailto:' + email;
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(email).then(done, fallback); else fallback();
-    });
-  })();
 </script>
 </body>
 </html>
