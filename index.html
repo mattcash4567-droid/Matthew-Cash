@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fragment+Mono&display=swap" rel="stylesheet">
 <style>
 
   /* ==========================================================================
@@ -682,6 +683,125 @@
     .site-header .theme-toggle{margin:0 -.5em 0 .1em;}
     .nav-panel{left:0;right:0;width:auto;box-shadow:0 1px 0 var(--line);}
   }
+
+  /* =====================================================================
+     Below the reel: one type system, in the manner of award-winning film
+     portfolios. A display face for the big lines (Anton), a monospace for
+     labels, numbers and metadata (Fragment Mono), Archivo for reading.
+     Numbered sections, a film index with a hover preview, a live Oxford
+     clock, and headings that rise into place as they come into view.
+     ===================================================================== */
+  :root{
+    --f-display:'Anton',Impact,'Arial Narrow',sans-serif;--f-display-w:400;--f-display-tt:uppercase;--f-display-ls:.005em;--f-display-st:100%;--dk:1;
+    --f-mono:'Fragment Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  :is(.intro h1,.idx-title,.approach-item h3,.sv-title,.pk h3,.pk-price,.contact-note h2){
+    font-family:var(--f-display);font-weight:var(--f-display-w);text-transform:var(--f-display-tt);letter-spacing:var(--f-display-ls);font-stretch:var(--f-display-st);
+  }
+  :is(.sec-label,.approach-head h2,.section-head h2){font-family:var(--f-mono);font-size:12px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;margin:0;color:var(--ink);}
+  :is(.sec-meta,.approach-num,.pk-edge,.pk-tag,.pk-per,.sv-pick-label,.idx-n,.idx-cat,.idx-year){font-family:var(--f-mono);font-weight:400;letter-spacing:.04em;}
+  .sec-num{color:var(--accent);margin-right:.7em;}
+  .sec-head{display:flex;align-items:center;gap:16px;min-height:var(--btn);margin-bottom:clamp(28px,3.4vw,48px);}
+  .sec-line{flex:1;height:1px;background:var(--line);}
+  .sec-meta{margin:0;font-size:12px;color:var(--ink-soft);white-space:nowrap;}
+  .sec-head :is(.sec-label,.sec-meta){font-size:12px;line-height:1.4;}
+  .js-rise :is(.sec-line,.approach-line){transform:scaleX(0);transform-origin:left;transition:transform 1.3s cubic-bezier(.2,.7,.2,1);}
+  .js-rise .is-in :is(.sec-line,.approach-line){transform:none;}
+
+  .split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em;}
+  .split .w > span{display:inline-block;}
+  .js-rise .split .w > span{transform:translateY(108%);transition:transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i) * 45ms);}
+  .js-rise .split.is-in .w > span{transform:none;}
+
+  .intro.statement{padding-top:clamp(72px,9vw,136px);}
+  .intro.statement h1{font-size:calc(clamp(48px,8.4vw,140px) * var(--dk));line-height:.92;max-width:none;margin:0 0 clamp(26px,3vw,44px);}
+  .intro.statement .lede{max-width:30ch;margin-left:auto;font-size:clamp(18px,1.9vw,26px);line-height:1.35;}
+
+  .idx{padding:clamp(88px,10vw,152px) var(--edge) 0;}
+  .idx-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);}
+  .idx-row{
+    appearance:none;width:100%;margin:0;padding:clamp(14px,1.5vw,20px) 0;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;
+    display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,300px);align-items:center;gap:20px;transition:opacity .35s ease;
+  }
+  .idx-n{font-size:12px;color:var(--accent);}
+  .idx-title{font-size:calc(clamp(28px,4vw,64px) * var(--dk));line-height:.95;transition:transform .5s cubic-bezier(.2,.7,.2,1);}
+  .idx-meta{display:flex;justify-content:space-between;gap:16px;font-size:12px;color:var(--ink-soft);}
+  .idx-cat,.idx-year{font-size:12px;}
+  .idx-thumb{display:none;}
+  .idx-row:focus-visible{outline:2px solid var(--accent);outline-offset:4px;}
+  @media (hover:hover) and (pointer:fine){
+    .idx-list:hover .idx-row{opacity:.3;}
+    .idx-list:hover .idx-row:hover{opacity:1;}
+    .idx-row:hover .idx-title{transform:translateX(16px);}
+  }
+  .idx-preview{
+    position:fixed;left:0;top:0;z-index:150;width:clamp(240px,22vw,360px);aspect-ratio:3 / 2;border-radius:10px;overflow:hidden;pointer-events:none;
+    background:var(--night);box-shadow:0 30px 60px -24px rgb(0 0 0 / .45);opacity:0;scale:.6;transition:opacity .3s ease,scale .45s cubic-bezier(.2,.7,.2,1);
+  }
+  .idx-preview.is-on{opacity:1;scale:1;}
+  .idx-preview img{display:block;width:100%;height:100%;object-fit:cover;}
+  @media (hover:none),(pointer:coarse){ .idx-preview{display:none;} }
+
+  .approach{padding-top:clamp(88px,10vw,152px);}
+  .approach-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.4vw,36px);}
+  .approach-item{position:relative;padding-top:22px;border-top:1px solid var(--line);}
+  .approach-item::before{content:"";position:absolute;left:0;top:-1px;width:100%;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.7,.2,1);}
+  .approach-item .approach-icon{width:calc(30px * var(--w) / var(--h));height:30px;margin-bottom:30px;}
+  .approach-item h3{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin:0 0 12px;font-size:calc(clamp(28px,2.9vw,44px) * var(--dk));line-height:.95;}
+  .approach-item .approach-num{font-family:var(--f-mono);font-size:12px;letter-spacing:.04em;text-transform:none;}
+  .approach-item p{font-size:15px;line-height:1.55;max-width:30ch;}
+  .js-rise .approach-item{opacity:0;translate:0 26px;transition:opacity .8s ease,translate 1s cubic-bezier(.2,.7,.2,1);}
+  .js-rise .approach-grid.is-in .approach-item{opacity:1;translate:0 0;}
+  .js-rise .approach-grid.is-in .approach-item::before{transform:scaleX(1);}
+  .approach-grid.is-in .approach-item:nth-child(2),.approach-grid.is-in .approach-item:nth-child(2)::before{transition-delay:.1s;}
+  .approach-grid.is-in .approach-item:nth-child(3),.approach-grid.is-in .approach-item:nth-child(3)::before{transition-delay:.2s;}
+  .approach-grid.is-in .approach-item:nth-child(4),.approach-grid.is-in .approach-item:nth-child(4)::before{transition-delay:.3s;}
+
+  .work{padding-top:clamp(88px,10vw,152px);}
+  .work-video::before{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;z-index:1;pointer-events:none;background:linear-gradient(rgb(0 0 0 / 0),rgb(0 0 0 / .55));}
+  .work-video::after{content:attr(data-title);position:absolute;left:12px;right:12px;bottom:12px;z-index:2;font-family:var(--f-mono);font-size:11px;line-height:1.3;letter-spacing:.04em;text-transform:uppercase;text-align:left;color:#FBFAF7;}
+  .work-video .play-dot{z-index:2;}
+
+  .services{padding-top:clamp(88px,10vw,152px);}
+  .sv-title{font-size:calc(clamp(40px,5.4vw,88px) * var(--dk));line-height:.95;}
+  .pk h3{font-size:calc(clamp(26px,2.3vw,34px) * var(--dk));line-height:1;}
+  .pk-price{letter-spacing:0;}
+
+  .contact-note{text-align:left;padding-block:clamp(96px,11vw,176px) clamp(72px,8vw,120px);}
+  .contact-note h2{font-size:calc(clamp(64px,13vw,210px) * var(--dk));line-height:.88;margin:0 0 clamp(24px,3vw,40px);}
+  .contact-note p{font-size:clamp(18px,2vw,26px);}
+  .talk-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(26px,3vw,40px);}
+  .contact-note .talk-btn{
+    display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;
+    border:1px solid var(--line-strong);background:none;color:var(--ink);cursor:pointer;text-decoration:none;
+    font:inherit;font-size:var(--fs-label);font-weight:600;letter-spacing:var(--track-caps);text-transform:uppercase;
+    transition:background-color var(--t),border-color var(--t),color var(--t);
+  }
+  .contact-note .talk-btn svg{width:14px;height:10px;transition:transform var(--t);}
+  .contact-note .talk-btn:hover{border-color:var(--ink);color:var(--ink);}
+  .contact-note .talk-btn:hover svg{transform:translateX(4px);}
+  .contact-note .talk-btn--solid{background:var(--ink);border-color:var(--ink);color:var(--bg);}
+  .contact-note .talk-btn--solid:hover{background:var(--accent);border-color:var(--accent);color:var(--bg);}
+  .contact-note .talk-btn.is-done{border-color:var(--accent);color:var(--accent);}
+
+  @media (max-width:1040px){
+    .approach-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px;}
+  }
+  @media (max-width:767px){
+    .intro.statement .lede{margin-left:0;}
+    .idx-row{grid-template-columns:30px minmax(0,1fr) 76px;grid-template-areas:"n t th" "n m th";column-gap:12px;row-gap:6px;padding:14px 0;}
+    .idx-n{grid-area:n;align-self:start;padding-top:.45em;}
+    .idx-title{grid-area:t;}
+    .idx-meta{grid-area:m;justify-content:flex-start;gap:12px;}
+    .idx-thumb{grid-area:th;display:block;width:76px;aspect-ratio:3 / 2;border-radius:6px;overflow:hidden;background:var(--night);}
+    .idx-thumb img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .4s ease;}
+    .idx-thumb img:not([src]){visibility:hidden;}
+    .idx-list.js-focus .idx-row{opacity:.42;}
+    .idx-list.js-focus .idx-row.is-on{opacity:1;}
+    .idx-list.js-focus .idx-row.is-on .idx-thumb img{filter:none;}
+    .approach-grid{grid-template-columns:minmax(0,1fr);row-gap:36px;}
+    .sec-head{gap:12px;}
+  }
 </style>
 <noscript><style>
   .preloader{display:none;}
@@ -792,14 +912,51 @@
     </div>
   </section>
 
-  <section class="hero-copy intro">
-    <h1>Video that makes your brand impossible to ignore.</h1>
+  <section class="hero-copy intro statement">
+    <div class="sec-head"><p class="sec-label"><span class="sec-num">(01)</span>Cash Creative</p><span class="sec-line"></span><p class="sec-meta">Oxford, UK <span aria-hidden="true">·</span> <time class="local-time">--:--</time></p></div>
+    <h1 class="split">Video that makes your brand impossible to ignore.</h1>
     <p class="lede">I create films that capture what makes your brand worth talking about.</p>
+  </section>
+
+  <section class="idx" aria-labelledby="idxHead">
+    <div class="sec-head"><h2 class="sec-label" id="idxHead"><span class="sec-num">(02)</span>Index</h2><span class="sec-line"></span><p class="sec-meta">10 films</p></div>
+    <ol class="idx-list" id="idxList">
+      <li><button type="button" class="idx-row" data-vimeo-id="1256728600" data-from="flat" aria-label="Play: Sartorelli’s, Brand Film, 2026">
+        <span class="idx-n">01</span><span class="idx-title">Sartorelli’s</span><span class="idx-meta"><span class="idx-cat">Brand Film</span><span class="idx-year">2026</span></span><span class="idx-thumb" aria-hidden="true"><img alt=""></span>
+      </button></li>
+      <li><button type="button" class="idx-row" data-vimeo-id="1240536628" data-from="film:Global 1.0" aria-label="Play: Global 1.0, Apparel Launch, 2026">
+        <span class="idx-n">02</span><span class="idx-title">Global 1.0</span><span class="idx-meta"><span class="idx-cat">Apparel Launch</span><span class="idx-year">2026</span></span><span class="idx-thumb" aria-hidden="true"><img alt=""></span>
+      </button></li>
+      <li><button type="button" class="idx-row" data-vimeo-id="1028115759" data-from="film:Redhead Architecture" aria-label="Play: Redhead Architecture, Architecture / Design, 2024">
+        <span class="idx-n">03</span><span class="idx-title">Redhead Architecture</span><span class="idx-meta"><span class="idx-cat">Architecture / Design</span><span class="idx-year">2024</span></span><span class="idx-thumb" aria-hidden="true"><img alt=""></span>
+      </button></li>
+      <li><button type="button" class="idx-row" data-vimeo-id="1136128155" data-from="film:Hinterland 2.0" aria-label="Play: Hinterland 2.0, Apparel Launch, 2025">
+        <span class="idx-n">04</span><span class="idx-title">Hinterland 2.0</span><span class="idx-meta"><span class="idx-cat">Apparel Launch</span><span class="idx-year">2025</span></span><span class="idx-thumb" aria-hidden="true"><img alt=""></span>
+      </button></li>
+      <li><button type="button" class="idx-row" data-vimeo-id="1226749433" data-from="film:St Giles Gin" aria-label="Play: St Giles Gin, Premium Advert, 2024">
+        <span class="idx-n">05</span><span class="idx-title">St Giles Gin</span><span class="idx-meta"><span class="idx-cat">Premium Advert</span><span class="idx-year">2024</span></span><span class="idx-thumb" aria-hidden="true"><img alt=""></span>
+      </button></li>
+      <li><button type="button" class="idx-row" data-vimeo-id="1138161121" data-from="film:Montreal 5.0" aria-label="Play: Montreal 5.0, Apparel Launch, 2025">
+        <span class="idx-n">06</span><span class="idx-title">Montreal 5.0</span><span class="idx-meta"><span class="idx-cat">Apparel Launch</span><span class="idx-year">2025</span></span><span class="idx-thumb" aria-hidden="true"><img alt=""></span>
+      </button></li>
+      <li><button type="button" class="idx-row" data-vimeo-id="1254297218" data-from="film:Flexprotex" aria-label="Play: Flexprotex, 3D Video, 2026">
+        <span class="idx-n">07</span><span class="idx-title">Flexprotex</span><span class="idx-meta"><span class="idx-cat">3D Video</span><span class="idx-year">2026</span></span><span class="idx-thumb" aria-hidden="true"><img alt=""></span>
+      </button></li>
+      <li><button type="button" class="idx-row" data-vimeo-id="1227377232" data-from="film:Grinder" aria-label="Play: Grinder, Product Launch, 2026">
+        <span class="idx-n">08</span><span class="idx-title">Grinder</span><span class="idx-meta"><span class="idx-cat">Product Launch</span><span class="idx-year">2026</span></span><span class="idx-thumb" aria-hidden="true"><img alt=""></span>
+      </button></li>
+      <li><button type="button" class="idx-row" data-vimeo-id="1028118561" data-from="film:Phoenix" aria-label="Play: Phoenix, Documentary, 2024">
+        <span class="idx-n">09</span><span class="idx-title">Phoenix</span><span class="idx-meta"><span class="idx-cat">Documentary</span><span class="idx-year">2024</span></span><span class="idx-thumb" aria-hidden="true"><img alt=""></span>
+      </button></li>
+      <li><button type="button" class="idx-row" data-vimeo-id="1240536627" data-from="film:Aero" aria-label="Play: Aero, Apparel Launch, 2026">
+        <span class="idx-n">10</span><span class="idx-title">Aero</span><span class="idx-meta"><span class="idx-cat">Apparel Launch</span><span class="idx-year">2026</span></span><span class="idx-thumb" aria-hidden="true"><img alt=""></span>
+      </button></li>
+    </ol>
   </section>
 
   <section class="approach">
     <div class="approach-head">
-      <h2>My Approach</h2>
+      <h2><span class="sec-num">(03)</span>My Approach</h2>
       <span class="approach-line"></span>
     </div>
     <div class="approach-grid">
@@ -828,7 +985,7 @@
 
   <section class="work">
     <div class="section-head">
-      <h2>Social Content</h2>
+      <h2><span class="sec-num">(04)</span>Social Content</h2>
       <div class="head-controls">
         <button class="scroll-btn" id="workPrev" aria-label="Scroll social content left">
           <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1L2 6l6 5"/></svg>
@@ -880,7 +1037,7 @@
 
   <section class="services" id="services">
     <div class="approach-head">
-      <h2>Services</h2>
+      <h2><span class="sec-num">(05)</span>Services</h2>
       <span class="approach-line"></span>
     </div>
     <div class="sv-top">
@@ -988,8 +1145,13 @@
   </section>
 
   <section class="contact-note" id="contact">
-    <h2>Let's Talk!</h2>
+    <div class="sec-head"><p class="sec-label"><span class="sec-num">(06)</span>Contact</p><span class="sec-line"></span><p class="sec-meta">Oxford, UK <span aria-hidden="true">·</span> <time class="local-time">--:--</time></p></div>
+    <h2 class="split">Let's Talk!</h2>
     <p>Email me at <a href="mailto:matthew@cashcreative.com">matthew@cashcreative.com</a></p>
+    <div class="talk-actions">
+      <a class="talk-btn talk-btn--solid" href="enquire.html#help">Start an enquiry <svg viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 5h12M8.5 1.2L12.5 5l-4 3.8"/></svg></a>
+      <button class="talk-btn" type="button" id="copyEmail" data-email="matthew@cashcreative.com">Copy email</button>
+    </div>
   </section>
 </main>
 
@@ -2057,6 +2219,112 @@
     var _st = document.getElementById("filmStage");
     if (_st) _st.className = _st.className.replace("is-intro", "");
   }
+</script>
+
+<div class="idx-preview" aria-hidden="true"><img alt=""></div>
+<script>
+  // below the reel: stills for the index, the live Oxford clock, headings that rise in, the index preview and focus, and the email copy button
+  (function(){
+    var root = document.documentElement;
+    var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var fine = !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
+
+    function still(key){
+      var el = null, t = key.slice(key.indexOf(':') + 1);
+      if (key === 'flat') el = document.querySelector('.film-flat img');
+      else if (key.indexOf('film:') === 0) el = document.querySelector('.film-item[data-title="' + t + '"] img');
+      return el ? el.getAttribute('src') : null;
+    }
+    document.querySelectorAll('.idx-row[data-from]').forEach(function(row){
+      var src = still(row.getAttribute('data-from')), img = row.querySelector('.idx-thumb img');
+      if (src && img) img.setAttribute('src', src);
+    });
+
+    var fmtT = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' });
+    var fmtZ = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', timeZoneName: 'short' });
+    var tick = function(){
+      var d = new Date(), z = '';
+      try { fmtZ.formatToParts(d).forEach(function(p){ if (p.type === 'timeZoneName') z = p.value; }); } catch (e) {}
+      document.querySelectorAll('.local-time').forEach(function(el){ el.textContent = fmtT.format(d) + (z ? ' ' + z : ''); el.setAttribute('datetime', d.toISOString()); });
+    };
+    tick();
+    setInterval(tick, 20000);
+
+    if (!reduce && 'IntersectionObserver' in window) {
+      var esc = function(t){ return t.replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+      document.querySelectorAll('.split').forEach(function(h){
+        var text = h.textContent.trim().replace(/\s+/g, ' ');
+        h.setAttribute('aria-label', text);
+        h.innerHTML = text.split(' ').map(function(w, i){ return '<span class="w" aria-hidden="true"><span style="--i:' + i + '">' + esc(w) + '</span></span>'; }).join(' ');
+      });
+      root.classList.add('js-rise');
+      var rio = new IntersectionObserver(function(en){
+        en.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('is-in'); rio.unobserve(e.target); } });
+      }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+      document.querySelectorAll('.split, .sec-head, .approach-head, .section-head, .approach-grid').forEach(function(el){ rio.observe(el); });
+    }
+
+    var list = document.getElementById('idxList');
+    if (list) {
+      var rows = list.querySelectorAll('.idx-row');
+      var pv = document.querySelector('.idx-preview'), pvImg = pv && pv.querySelector('img');
+      if (fine && pv) {
+        // desktop: a still of the film follows the cursor down the index
+        var tx = 0, ty = 0, x = 0, y = 0, raf = 0, on = false;
+        var loop = function(){
+          x += (tx - x) * 0.16; y += (ty - y) * 0.16;
+          pv.style.translate = (x - pv.offsetWidth / 2) + 'px ' + (y - pv.offsetHeight / 2) + 'px';
+          pv.style.rotate = Math.max(-7, Math.min(7, (tx - x) * 0.06)) + 'deg';
+          raf = (on || Math.abs(tx - x) > 0.5 || Math.abs(ty - y) > 0.5) ? requestAnimationFrame(loop) : 0;
+        };
+        list.addEventListener('pointermove', function(e){ tx = e.clientX; ty = e.clientY; if (!raf) raf = requestAnimationFrame(loop); }, { passive: true });
+        rows.forEach(function(r){
+          r.addEventListener('pointerenter', function(e){
+            var im = r.querySelector('.idx-thumb img');
+            if (im && im.getAttribute('src')) pvImg.setAttribute('src', im.getAttribute('src'));
+            if (!on) { x = tx = e.clientX; y = ty = e.clientY; }
+            on = true; pv.classList.add('is-on');
+            if (!raf) raf = requestAnimationFrame(loop);
+          });
+        });
+        list.addEventListener('pointerleave', function(){ on = false; pv.classList.remove('is-on'); });
+      } else {
+        // touch: the film at the middle of the screen comes forward in colour
+        list.classList.add('js-focus');
+        var queued = false;
+        var pick = function(){
+          queued = false;
+          var line = window.innerHeight * 0.55, best = 0, bd = 1e9;
+          for (var i = 0; i < rows.length; i++) {
+            var b = rows[i].getBoundingClientRect(), d = Math.abs((b.top + b.bottom) / 2 - line);
+            if (d < bd) { bd = d; best = i; }
+          }
+          rows.forEach(function(r, i){ r.classList.toggle('is-on', i === best); });
+        };
+        window.addEventListener('scroll', function(){ if (!queued) { queued = true; requestAnimationFrame(pick); } }, { passive: true });
+        pick();
+      }
+    }
+
+    var copyBtn = document.getElementById('copyEmail');
+    if (copyBtn) copyBtn.addEventListener('click', function(){
+      var email = copyBtn.getAttribute('data-email'), label = 'Copy email';
+      var done = function(){
+        copyBtn.textContent = 'Copied';
+        copyBtn.classList.add('is-done');
+        setTimeout(function(){ copyBtn.textContent = label; copyBtn.classList.remove('is-done'); }, 1800);
+      };
+      var fallback = function(){
+        var t = document.createElement('textarea');
+        t.value = email; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;left:-9999px';
+        document.body.appendChild(t); t.select();
+        var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+        t.remove();
+        if (ok) done(); else window.location.href = 'mailto:' + email;
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(email).then(done, fallback); else fallback();
+    });
+  })();
 </script>
 </body>
 </html>
