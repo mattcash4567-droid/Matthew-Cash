@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Marketing revamp case study: Webster's Waggy Tails | Matthew Cash</title>
+<meta name="claude:search" content="A videographer's case study page selling a website revamp service. It shows a dog-walking business's old and new homepage in a drag-to-compare slider, the choices behind the redesign with screenshots and looping clips, the drawn dogs, colours and typefaces of the new brand, scroll-through videos of the new site on desktop and phone, and the package price with an enquiry button. Also called a portfolio case study or before and after.">
+<meta name="description" content="How Matthew Cash revamped the website for Webster's Waggy Tails, a small-group dog walking business in Surrey: before and after, the choices behind it, and the Marketing revamp package.">
+<meta name="theme-color" content="#F8F7F3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fragment+Mono&display=swap">
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<style>
+  /* Layout: a sticky wordmark bar, then one centred column of case-study sections: the before and after,
+     the brief, what stayed and what changed, the moving parts, the look, more of the site, and the offer */
+  :root{
+    --bg:#F8F7F3;--bg-rgb:248 247 243;--stage:#ECEBE7;--ink:#1C1B18;--ink-rgb:28 27 24;--ink-soft:#5B564C;--accent:#935A0E;
+    --film:#171614;--amber:#E2AA4A;--on-amber:#171614;
+    --line:rgb(var(--ink-rgb) / .14);--line-strong:rgb(var(--ink-rgb) / .3);--drop:rgb(28 27 24 / .22);
+    --lilac:#F8F1FF;--lavender:#DECDF5;   /* the Waggy Tails backgrounds, behind its own pictures */
+    --font:'Archivo','Helvetica Neue',Helvetica,Arial,sans-serif;
+    --mono:'Fragment Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --fs-label:10px;--fs-small:13px;--fs-body:15px;--fs-lede:clamp(18px,2vw,23px);
+    --track-caps:.14em;--edge:max(16px,clamp(24px,5vw,64px));--wrap:1180px;--t:.25s ease;
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151410;--bg-rgb:21 20 16;--stage:#1A1915;--ink:#F1EEE6;--ink-rgb:241 238 230;--ink-soft:#ACA697;--accent:#E2AA4A;--film:#ECEBE7;--amber:#935A0E;--on-amber:#FBFAF7;--drop:rgb(0 0 0 / .5);color-scheme:dark}}
+  :root[data-theme="dark"]{--bg:#151410;--bg-rgb:21 20 16;--stage:#1A1915;--ink:#F1EEE6;--ink-rgb:241 238 230;--ink-soft:#ACA697;--accent:#E2AA4A;--film:#ECEBE7;--amber:#935A0E;--on-amber:#FBFAF7;--drop:rgb(0 0 0 / .5);color-scheme:dark}
+  *,*::before,*::after{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:var(--fs-body);line-height:1.55;-webkit-font-smoothing:antialiased}
+  img,video{max-width:100%}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+  /* the wordmark bar, as on the enquiry page */
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+  .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+  .top-in{display:flex;align-items:center;gap:16px;min-height:56px;padding-left:max(var(--edge),env(safe-area-inset-left,0px));padding-right:max(var(--edge),env(safe-area-inset-right,0px))}
+  .brand{display:flex;flex-direction:column;gap:.34em;color:inherit;text-decoration:none;margin-right:auto}
+  .brand-name{font-size:14px;font-weight:700;letter-spacing:.16em;line-height:1.1;white-space:nowrap}
+  .brand-tag{font-size:var(--fs-label);font-weight:500;letter-spacing:var(--track-caps);line-height:1.2;white-space:nowrap;color:var(--ink-soft)}
+  .back{display:inline-flex;align-items:center;gap:8px;font-size:var(--fs-small);color:var(--ink-soft);text-decoration:none;white-space:nowrap;transition:color var(--t)}
+  .back:hover{color:var(--ink)}
+  .back svg{width:12px;height:10px}
+  .theme-toggle{appearance:none;border:0;background:none;color:var(--ink);width:36px;height:36px;display:grid;place-items:center;cursor:pointer;border-radius:50%}
+  .theme-toggle svg{width:18px;height:18px}
+  .theme-toggle .moon{display:none}
+  :root[data-theme="dark"] .theme-toggle .sun{display:none}
+  :root[data-theme="dark"] .theme-toggle .moon{display:block}
+  .back:focus-visible,.theme-toggle:focus-visible,.brand:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  @media (max-width:420px){.brand-tag{display:none}.back span{display:none}}
+
+  /* the column */
+  main{padding-left:max(var(--edge),env(safe-area-inset-left,0px));padding-right:max(var(--edge),env(safe-area-inset-right,0px))}
+  .wrap{max-width:var(--wrap);margin-inline:auto}
+  .sec{padding-block:clamp(56px,8vw,112px);border-top:1px solid var(--line)}
+  .label{margin:0;font-family:var(--mono);font-size:12px;line-height:1.4;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+  .label b{font-weight:400;color:var(--accent)}
+  h2{margin:12px 0 18px;font-size:clamp(32px,4.4vw,60px);font-weight:500;line-height:1;letter-spacing:-.035em;text-wrap:balance}
+  .intro{max-width:52ch;margin:0;font-size:var(--fs-lede);line-height:1.45;color:var(--ink-soft);text-wrap:pretty}
+
+  /* hero */
+  .hero{padding-block:clamp(44px,7vw,104px) clamp(36px,5vw,64px)}
+  .hero h1{margin:16px 0 24px;font-size:clamp(46px,9vw,136px);font-weight:500;line-height:.94;letter-spacing:-.05em;text-wrap:balance}
+  .hero .lede{margin:0;max-width:36ch;font-size:var(--fs-lede);line-height:1.4;color:var(--ink-soft);text-wrap:balance}
+  .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 24px;margin:clamp(32px,4.5vw,56px) 0 0;padding-top:18px;border-top:1px solid var(--line)}
+  .facts div{min-width:0}
+  .facts dt{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+  .facts dd{margin:6px 0 0;font-size:16px;line-height:1.4;text-wrap:pretty}
+  @media (max-width:767px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+  /* a browser window around a picture of a site */
+  .win{border-radius:12px;overflow:hidden;background:var(--bg);box-shadow:0 0 0 1px var(--line),0 34px 64px -36px var(--drop)}
+  .bar{display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;background:var(--stage);border-bottom:1px solid var(--line)}
+  .bar i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--line-strong)}
+  .url{margin-left:12px;flex:0 1 300px;min-width:0;height:18px;border-radius:999px;background:var(--bg);padding:0 10px;font-family:var(--mono);font-size:10px;line-height:18px;color:var(--ink-soft);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .win video,.win img{display:block;width:100%;height:auto;background:var(--lilac)}
+
+  /* before and after: the old site under the line on the left, the new one on the right */
+  .compare{margin:0 auto;max-width:900px}
+  .ba{--x:50%;position:relative;aspect-ratio:880 / 778;overflow:hidden;background:#20201C;cursor:ew-resize;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+  .ba:focus-visible{outline:2px solid var(--amber);outline-offset:-2px}
+  .ba img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;pointer-events:none;-webkit-user-drag:none}
+  .ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+  .ba-tag{position:absolute;top:12px;z-index:2;padding:6px 10px;border-radius:999px;font-family:var(--mono);font-size:11px;line-height:1.2;letter-spacing:.04em;text-transform:uppercase;pointer-events:none;transition:opacity .25s ease}
+  .ba-tag--before{left:12px;background:rgb(23 22 20 / .8);color:#FBFAF7}
+  .ba-tag--after{right:12px;background:#E2AA4A;color:#171614}
+  .ba.is-after .ba-tag--before,.ba.is-before .ba-tag--after{opacity:0}
+  .ba-line{position:absolute;z-index:3;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#FBFAF7;box-shadow:0 0 0 .5px rgb(0 0 0 / .2),0 0 16px rgb(0 0 0 / .35);pointer-events:none}
+  .ba-knob{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:48px;height:48px;translate:-50% -50%;border-radius:50%;background:#FBFAF7;color:#171614;box-shadow:0 6px 18px -4px rgb(0 0 0 / .5);transition:scale .2s ease}
+  .ba-knob svg{width:22px;height:22px}
+  .ba:hover .ba-knob,.ba.is-drag .ba-knob{scale:1.08}
+  .compare figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;margin-top:14px;font-size:var(--fs-small);color:var(--ink-soft)}
+  .compare figcaption b{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+
+  /* the brief */
+  .brief{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px clamp(24px,5vw,72px)}
+  .brief h2{margin-bottom:0}
+  .brief p{margin:0 0 1em;max-width:56ch;font-size:clamp(17px,1.7vw,21px);line-height:1.55;text-wrap:pretty}
+  .brief p:last-child{margin-bottom:0}
+  @media (max-width:860px){.brief{grid-template-columns:minmax(0,1fr)}}
+
+  /* what stayed and what changed */
+  .kept{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+  .kept li{padding:9px 14px;border:1px solid var(--line-strong);border-radius:999px;font-size:14px;line-height:1.2}
+  .choices{margin:clamp(36px,5vw,64px) 0 0;padding:0;list-style:none;counter-reset:c}
+  .choice{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px clamp(28px,5vw,72px);align-items:center;padding-block:clamp(32px,5vw,64px);border-top:1px solid var(--line)}
+  .choice:nth-child(even) .media{order:-1}
+  .choice-n{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--accent)}
+  .choice h3{margin:10px 0 14px;font-size:clamp(26px,3vw,42px);font-weight:500;line-height:1.04;letter-spacing:-.03em;text-wrap:balance}
+  .choice p{margin:0;max-width:44ch;font-size:16px;line-height:1.6;color:var(--ink-soft);text-wrap:pretty}
+  .choice .media{min-width:0}
+  @media (max-width:860px){.choice{grid-template-columns:minmax(0,1fr)}.choice:nth-child(even) .media{order:0}}
+
+  /* the moving parts: three little loops on the site's own lilac */
+  .moves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:clamp(32px,4vw,48px)}
+  .move{margin:0;min-width:0;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+  .move .tile{display:grid;place-items:center;aspect-ratio:16 / 10;background:var(--tile,var(--lilac))}
+  .move img{display:block;width:100%;height:100%;object-fit:contain}
+  .move figcaption{padding:14px 16px 16px;font-size:14px;line-height:1.5;color:var(--ink-soft);background:var(--bg)}
+  .move figcaption b{display:block;margin-bottom:2px;font-weight:600;color:var(--ink)}
+  @media (max-width:860px){.moves{grid-template-columns:minmax(0,1fr)}}
+
+  /* the look: colours, type and the pack */
+  .look{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,32px);margin-top:clamp(32px,4vw,48px)}
+  .card{min-width:0;padding:clamp(18px,2.4vw,28px);border-radius:16px;box-shadow:0 0 0 1px var(--line)}
+  .card .label{margin-bottom:16px}
+  .swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+  .swatches li{min-width:0}
+  .swatches i{display:block;aspect-ratio:1 / 1.25;border-radius:10px;background:var(--c);box-shadow:inset 0 0 0 1px rgb(0 0 0 / .08)}
+  .swatches b{display:block;margin-top:9px;font-size:13px;font-weight:600}
+  .swatches span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.04em;color:var(--ink-soft);text-transform:uppercase}
+  .swatches small{display:block;margin-top:4px;font-size:12px;line-height:1.35;color:var(--ink-soft)}
+  .type{display:grid;gap:14px}
+  .type figure{margin:0;padding:clamp(14px,2vw,22px);border-radius:12px;background:var(--lilac)}
+  .type img{display:block;width:100%;height:auto}
+  .type figcaption{margin-top:10px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#534D56}
+  .pack{grid-column:1 / -1;background:var(--lavender);box-shadow:none}
+  .pack .label{color:#534D56}
+  .dogs{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:22px clamp(12px,1.8vw,24px);margin:0;padding:6px 0 4px;list-style:none}
+  .dogs li{flex:none;text-align:center}
+  .dogs img{display:block;height:calc(var(--h,120px) * .9);width:auto;margin:0 auto}
+  @media (max-width:600px){.dogs{justify-content:center;gap:22px 26px}.dogs img{height:calc(var(--h,120px) * .62)}}
+  .dogs span{display:block;margin-top:10px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#534D56;white-space:nowrap}
+  @media (max-width:860px){.look{grid-template-columns:minmax(0,1fr)}.swatches{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+  /* more of the site: a desktop window and a phone, each scrolling the whole page */
+  .more{display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,22vw,290px);gap:clamp(20px,3vw,44px);align-items:end;margin-top:clamp(32px,4vw,48px)}
+  .phone{margin:0;padding:8px;border-radius:36px;background:#0D0C0B;box-shadow:0 34px 64px -36px var(--drop)}
+  .phone video{display:block;width:100%;height:auto;border-radius:28px;background:var(--lilac)}
+  .more figure{margin:0;min-width:0}
+  .more figcaption{margin-top:12px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+  .phone + figcaption,.phone figcaption{text-align:center}
+  @media (max-width:860px){.more{grid-template-columns:minmax(0,1fr)}.more .ph{width:min(280px,74vw);margin-inline:auto}}
+
+  /* the offer */
+  .offer{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px clamp(28px,5vw,72px);padding:clamp(28px,5vw,64px);border-radius:22px;background:var(--film);color:var(--bg)}
+  .offer .label{color:rgb(var(--bg-rgb) / .66)}
+  .offer h2{margin-bottom:14px}
+  .offer .pitch{margin:0;max-width:40ch;font-size:var(--fs-lede);line-height:1.45;color:rgb(var(--bg-rgb) / .74)}
+  .offer .price{margin:0 0 6px;font-size:clamp(44px,5vw,72px);font-weight:500;line-height:1;letter-spacing:-.05em;white-space:nowrap}
+  .price small{font-size:.46em;vertical-align:.7em;letter-spacing:0}
+  .offer .per{margin:0 0 22px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:rgb(var(--bg-rgb) / .66)}
+  .offer ul{display:grid;gap:11px;margin:0 0 28px;padding:20px 0 0;list-style:none;border-top:1px solid rgb(var(--bg-rgb) / .18)}
+  .offer li{position:relative;padding-left:26px;line-height:1.5}
+  .offer li::before{content:"";position:absolute;left:0;top:.42em;width:14px;height:10px;background:var(--amber);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 10'%3E%3Cpath d='M1 5.2l3.8 3.6L13 1' fill='none' stroke='%23000' stroke-width='1.8'/%3E%3C/svg%3E") center / contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 10'%3E%3Cpath d='M1 5.2l3.8 3.6L13 1' fill='none' stroke='%23000' stroke-width='1.8'/%3E%3C/svg%3E") center / contain no-repeat}
+  .acts{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-flex;align-items:center;justify-content:space-between;gap:14px;min-height:52px;padding:0 22px;border-radius:999px;border:1px solid var(--amber);background:var(--amber);color:var(--on-amber);text-decoration:none;font-size:var(--fs-label);font-weight:600;letter-spacing:var(--track-caps);text-transform:uppercase;transition:background var(--t),color var(--t),border-color var(--t)}
+  .btn svg{width:14px;height:10px;transition:transform var(--t)}
+  .btn:hover{background:var(--bg);border-color:var(--bg);color:var(--film)}
+  .btn:hover svg{transform:translateX(4px)}
+  .btn--ghost{background:transparent;border-color:rgb(var(--bg-rgb) / .4);color:var(--bg)}
+  .btn:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+  @media (max-width:860px){.offer{grid-template-columns:minmax(0,1fr)}}
+
+  footer{padding:clamp(40px,6vw,64px) max(var(--edge),env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) max(var(--edge),env(safe-area-inset-left,0px))}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;font-size:var(--fs-small);color:var(--ink-soft)}
+  footer a{color:inherit}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html" aria-label="Matthew Cash, back to the home page"><span class="brand-name">MATTHEW&nbsp;CASH</span><span class="brand-tag">VIDEOGRAPHER / CONTENT CREATOR</span></a>
+    <a class="back" href="index.html#services"><svg viewBox="0 0 12 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 5H1.5M5 1.2L1.2 5 5 8.8"/></svg><span>Back to packages</span></a>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+      <svg class="sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="10" r="4"/><path d="M10 1.2v2.4M10 16.4v2.4M3.5 3.5l1.7 1.7M14.8 14.8l1.7 1.7M1.2 10h2.4M16.4 10h2.4M3.5 16.5l1.7-1.7M14.8 5.2l1.7-1.7"/></svg>
+      <svg class="moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M17.3 11.5A7.3 7.3 0 018 2.2a6.3 6.3 0 109.3 9.3z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <p class="label"><b>Case study</b> &middot; Marketing revamp</p>
+    <h1>Webster&rsquo;s Waggy Tails</h1>
+    <p class="lede">A new website and brand look for a small-group dog walking business in the Surrey Hills, ready for its first walks in February 2027.</p>
+    <dl class="facts">
+      <div><dt>Client</dt><dd>Webster&rsquo;s Waggy Tails, dog walking</dd></div>
+      <div><dt>Where</dt><dd>Thames Ditton to Claygate, Surrey</dd></div>
+      <div><dt>What I did</dt><dd>Website redesign, brand look and feel</dd></div>
+      <div><dt>Launch</dt><dd>February 2027</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap" aria-labelledby="compareHead" style="padding-bottom:clamp(56px,8vw,112px)">
+    <h2 class="label" id="compareHead" style="margin:0 0 16px;font-size:12px;letter-spacing:.06em;line-height:1.4">Before and after</h2>
+    <figure class="compare">
+      <div class="win">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">websterswaggytails.co.uk</span></div>
+        <div class="ba" role="slider" tabindex="0" aria-label="Before and after: drag to compare the old and new Webster&rsquo;s Waggy Tails homepage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <img src="work/waggy-tails/after.webp" width="880" height="778" alt="The new Webster&rsquo;s Waggy Tails homepage">
+          <div class="ba-before"><img src="work/waggy-tails/before.webp" width="880" height="778" alt="The old Webster&rsquo;s Waggy Tails homepage"></div>
+          <span class="ba-tag ba-tag--before" aria-hidden="true">Before</span>
+          <span class="ba-tag ba-tag--after" aria-hidden="true">After</span>
+          <span class="ba-line" aria-hidden="true"><span class="ba-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span></span>
+        </div>
+      </div>
+      <figcaption><b>Drag to compare</b><span>The first screen of each site, at the same window size.</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="briefHead">
+    <div class="brief">
+      <div><p class="label">The brief</p><h2 id="briefHead">Fill the first walks before launch.</h2></div>
+      <div>
+        <p>Emma is launching Webster&rsquo;s Waggy Tails in February 2027: small-group countryside walks for dogs from Thames Ditton, Surbiton and the villages around them. The site&rsquo;s job is to get owners to register their interest before the first walk.</p>
+        <p>The old one-page site had the right details: Emma&rsquo;s story, the day, the prices, the areas and the FAQs. But the first screen was a dark landscape photo with thin centred text and no menu, so nothing said &ldquo;dogs&rdquo; until you scrolled.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="choicesHead">
+    <p class="label">Revamp choices</p>
+    <h2 id="choicesHead">What stayed, and what changed.</h2>
+    <p class="intro">Emma&rsquo;s own words, the day&rsquo;s routine, the prices and the areas all stayed. Everything around them changed.</p>
+    <ul class="kept" aria-label="What stayed">
+      <li>Emma&rsquo;s story</li><li>The day&rsquo;s routine</li><li>Prices and the founding offer</li><li>The six collection areas</li><li>The FAQs</li>
+    </ul>
+    <ol class="choices">
+      <li class="choice">
+        <div>
+          <span class="choice-n">01</span>
+          <h3>Lead with the dogs.</h3>
+          <p>A real dog photo and a drawn dog are the first things you see, under a headline that says it all: Happy dogs. Happy walks. Happy days. A menu takes you straight to Emma, the day, the prices, the FAQs or sign-up.</p>
+        </div>
+        <div class="media win">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">websterswaggytails.co.uk</span></div>
+          <video data-loop muted loop playsinline preload="none" width="1200" height="750" poster="work/waggy-tails/hero.webp" aria-label="The new homepage loading: the headline and the dog photo rise into place" src="work/waggy-tails/hero.mp4"></video>
+        </div>
+      </li>
+      <li class="choice">
+        <div>
+          <span class="choice-n">02</span>
+          <h3>The whole day, from the van to bedtime.</h3>
+          <p>Seven steps, each with its own icon, from the 7:30am pickup in a ventilated van, with a crate of their own and fresh water, through two walks and a nap, to home and straight to bed.</p>
+        </div>
+        <div class="media win">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">websterswaggytails.co.uk/#day</span></div>
+          <img src="work/waggy-tails/still-day.webp" width="1140" height="820" loading="lazy" alt="The day out section: One day out, two good walks, starting with the van pickup at 7:30am">
+        </div>
+      </li>
+      <li class="choice">
+        <div>
+          <span class="choice-n">03</span>
+          <h3>Safety where owners look for it.</h3>
+          <p>Quiet places, six dogs at most, long lines for new dogs, GPS on every walk, and a secure van with locked crates, an alarm, GPS and a camera, all in one dark band that&rsquo;s hard to miss.</p>
+        </div>
+        <div class="media win">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">websterswaggytails.co.uk/#safe</span></div>
+          <img src="work/waggy-tails/still-safe.webp" width="1140" height="716" loading="lazy" alt="How I keep them safe: quiet places, six dogs at most, long lines first, on lead if you&rsquo;d rather, every walk tracked, a secure van, trained and covered">
+        </div>
+      </li>
+      <li class="choice">
+        <div>
+          <span class="choice-n">04</span>
+          <h3>A paw trail that walks with you.</h3>
+          <p>Paw prints follow your scroll down the side of the page, fade a few steps behind, and turn round when you scroll back up. Drawn dogs run, nap and sniff beside the steps of the day.</p>
+        </div>
+        <div class="media win">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">websterswaggytails.co.uk</span></div>
+          <video data-loop muted loop playsinline preload="none" width="1200" height="750" poster="work/waggy-tails/trail.webp" aria-label="Scrolling the day out section: paw prints walk down beside the cards" src="work/waggy-tails/trail.mp4"></video>
+        </div>
+      </li>
+      <li class="choice">
+        <div>
+          <span class="choice-n">05</span>
+          <h3>Sign-ups with nothing to host.</h3>
+          <p>The register form writes a ready-filled email for the owner to send, so there&rsquo;s no form service or server to pay for, and every enquiry lands in Emma&rsquo;s inbox.</p>
+        </div>
+        <div class="media win">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">websterswaggytails.co.uk/#register</span></div>
+          <img src="work/waggy-tails/still-register.webp" width="1140" height="860" loading="lazy" alt="The register section: Ready to get those tails wagging? with the sign-up form">
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="movesHead">
+    <p class="label">The moving parts</p>
+    <h2 id="movesHead">Seven drawn dogs, and they all move.</h2>
+    <p class="intro">Each dog wags its tail or twitches its ears when it comes into view, and again when you touch it.</p>
+    <div class="moves">
+      <figure class="move">
+        <div class="tile"><picture><source srcset="work/waggy-tails/nap.webp" media="(prefers-reduced-motion: reduce)"><img src="work/waggy-tails/nap.gif" width="520" height="286" loading="lazy" alt="A drawn dog asleep, breathing slowly as z's drift up"></picture></div>
+        <figcaption><b>The napper</b>Breathes slowly while the z&rsquo;s drift up, beside &ldquo;a nap and a cuddle&rdquo;.</figcaption>
+      </figure>
+      <figure class="move">
+        <div class="tile"><picture><source srcset="work/waggy-tails/wag.webp" media="(prefers-reduced-motion: reduce)"><img src="work/waggy-tails/wag.gif" width="560" height="319" loading="lazy" alt="A pointer touches a drawn dog and its tail wags"></picture></div>
+        <figcaption><b>The wag</b>Touch a dog, or tap it on a phone, and its tail goes.</figcaption>
+      </figure>
+      <figure class="move" style="--tile:var(--lavender)">
+        <div class="tile"><picture><source srcset="work/waggy-tails/ears.webp" media="(prefers-reduced-motion: reduce)"><img src="work/waggy-tails/ears.gif" width="720" height="246" loading="lazy" alt="A drawn dog pops up over the FAQs heading"></picture></div>
+        <figcaption><b>The peeker</b>Pops up over the FAQs the first time you reach them.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="lookHead">
+    <p class="label">The look</p>
+    <h2 id="lookHead">Soft colours, round letters, a pack of dogs.</h2>
+    <div class="look">
+      <div class="card">
+        <p class="label">Colours</p>
+        <ul class="swatches">
+          <li><i style="--c:#F8F1FF"></i><b>Lilac</b><span>#F8F1FF</span><small>Main background</small></li>
+          <li><i style="--c:#DECDF5"></i><b>Lavender</b><span>#DECDF5</span><small>Second sections</small></li>
+          <li><i style="--c:#C285B0"></i><b>Mauve</b><span>#C285B0</span><small>Accents, paw prints</small></li>
+          <li><i style="--c:#656176"></i><b>Slate</b><span>#656176</span><small>Dark bands, buttons</small></li>
+          <li><i style="--c:#534D56"></i><b>Plum</b><span>#534D56</span><small>Headings, text</small></li>
+        </ul>
+      </div>
+      <div class="card type">
+        <p class="label" style="margin-bottom:2px">Type</p>
+        <figure><img src="work/waggy-tails/type-phluff.webp" width="1384" height="346" loading="lazy" alt="Happy dogs. Happy walks. Set in Phluff"><figcaption>Phluff &middot; headings</figcaption></figure>
+        <figure><img src="work/waggy-tails/type-nunito.webp" width="1020" height="123" loading="lazy" alt="Quiet woodland walks for small groups of dogs, set in Nunito"><figcaption>Nunito &middot; reading</figcaption></figure>
+      </div>
+      <div class="card pack">
+        <p class="label">The pack</p>
+        <ul class="dogs">
+          <li style="--h:118px"><img src="work/waggy-tails/dog-sit.webp" width="304" height="340" loading="lazy" alt="A drawn dog sitting"><span>The sitter</span></li>
+          <li style="--h:80px"><img src="work/waggy-tails/dog-run.webp" width="584" height="228" loading="lazy" alt="A drawn dog running"><span>The runner</span></li>
+          <li style="--h:78px"><img src="work/waggy-tails/dog-nap.webp" width="572" height="228" loading="lazy" alt="A drawn dog asleep"><span>The napper</span></li>
+          <li style="--h:94px"><img src="work/waggy-tails/dog-sniff.webp" width="600" height="276" loading="lazy" alt="A drawn dog sniffing the ground"><span>The sniffer</span></li>
+          <li style="--h:128px"><img src="work/waggy-tails/dog-leap.webp" width="463" height="374" loading="lazy" alt="A drawn dog leaping"><span>The leaper</span></li>
+          <li style="--h:112px"><img src="work/waggy-tails/dog-ears.webp" width="256" height="322" loading="lazy" alt="A drawn dog peeking up"><span>The peeker</span></li>
+          <li style="--h:132px"><img src="work/waggy-tails/dog-back.webp" width="195" height="420" loading="lazy" alt="A drawn dog sitting with its back turned"><span>The percher</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="moreHead">
+    <p class="label">More of the site</p>
+    <h2 id="moreHead">The whole page, on a laptop and a phone.</h2>
+    <div class="more">
+      <figure>
+        <div class="win">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">websterswaggytails.co.uk</span></div>
+          <video data-loop muted loop playsinline preload="none" width="1200" height="750" poster="work/waggy-tails/desk.webp" aria-label="Scrolling the whole new site on a laptop, from the homepage to the sign-up form" src="work/waggy-tails/desk.mp4"></video>
+        </div>
+        <figcaption>Laptop</figcaption>
+      </figure>
+      <figure class="ph">
+        <div class="phone"><video data-loop muted loop playsinline preload="none" width="480" height="1038" poster="work/waggy-tails/phone.webp" aria-label="Scrolling the whole new site on a phone" src="work/waggy-tails/phone.mp4"></video></div>
+        <figcaption style="text-align:center">Phone</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="offerHead">
+    <div class="offer">
+      <div>
+        <p class="label">Marketing revamp</p>
+        <h2 id="offerHead">Want this for your business?</h2>
+        <p class="pitch">A modernised site, with the video and photography to match.</p>
+      </div>
+      <div>
+        <p class="price"><small>&pound;</small>1,400&ndash;2,850</p>
+        <p class="per">Per project</p>
+        <ul>
+          <li>Video services</li>
+          <li>Photo services from our in-house photographer</li>
+          <li>New site services that reduce your website upkeep spend</li>
+          <li>A modernised site with better video, photography and user interfaces</li>
+        </ul>
+        <div class="acts">
+          <a class="btn" href="enquire.html#revamp"><span>Start your revamp</span><svg viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 5h12M8.5 1.2L12.5 5l-4 3.8"/></svg></a>
+          <a class="btn btn--ghost" href="index.html#services"><span>See all packages</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>Based in Oxford, available for brand films and content work.</span><span>&copy; 2026 Matthew Cash</span></div>
+</footer>
+
+<script>
+(function(){
+  var still = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  // the loops play only while they are on screen; with reduced motion they wait for a press of play
+  var vids = Array.prototype.slice.call(document.querySelectorAll('video[data-loop]'));
+  if (still || !('IntersectionObserver' in window)) {
+    vids.forEach(function(v){ v.controls = true; v.preload = 'metadata'; });
+  } else {
+    var vio = new IntersectionObserver(function(en){
+      en.forEach(function(e){
+        var v = e.target;
+        if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function(){ v.controls = true; }); }
+        else v.pause();
+      });
+    }, { threshold: 0.25 });
+    vids.forEach(function(v){ vio.observe(v); });
+  }
+
+  // before and after: drag, tap or use the arrow keys; one slow sweep the first time it is seen
+  var view = document.querySelector('.ba');
+  if (view) {
+    var x = 50, raf = 0, played = false, start = null;
+    var set = function(v){
+      x = Math.max(0, Math.min(100, v));
+      view.style.setProperty('--x', x.toFixed(2) + '%');
+      view.setAttribute('aria-valuenow', String(Math.round(x)));
+      view.setAttribute('aria-valuetext', Math.round(x) + '% old site, ' + (100 - Math.round(x)) + '% new site');
+      view.classList.toggle('is-before', x > 80);
+      view.classList.toggle('is-after', x < 20);
+    };
+    var at = function(e){ var r = view.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; };
+    var halt = function(){ played = true; cancelAnimationFrame(raf); };
+    view.addEventListener('pointerdown', function(e){
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      halt();
+      start = { x: e.clientX, id: e.pointerId, moved: false };
+      view.classList.add('is-drag');
+      if (e.pointerType !== 'touch') { set(at(e)); try { view.setPointerCapture(e.pointerId); } catch (err) {} }
+    });
+    view.addEventListener('pointermove', function(e){
+      if (!start || e.pointerId !== start.id) return;
+      if (Math.abs(e.clientX - start.x) > 3) start.moved = true;
+      if (e.pointerType !== 'touch' || start.moved) set(at(e));
+    });
+    var end = function(e){
+      if (start && e.type === 'pointerup' && e.pointerType === 'touch' && !start.moved) set(at(e));
+      start = null;
+      view.classList.remove('is-drag');
+    };
+    view.addEventListener('pointerup', end);
+    view.addEventListener('pointercancel', end);
+    view.addEventListener('keydown', function(e){
+      var k = e.key, v = k === 'ArrowLeft' ? x - 5 : k === 'ArrowRight' ? x + 5 : k === 'PageDown' ? x - 10 : k === 'PageUp' ? x + 10 : k === 'Home' ? 0 : k === 'End' ? 100 : null;
+      if (v === null) return;
+      e.preventDefault(); halt(); set(v);
+    });
+    var sweep = function(){
+      if (played || still) return;
+      played = true;
+      var keys = [50, 76, 24, 50], leg = 950, t0 = performance.now() + 600;
+      var ease = function(t){ return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; };
+      (function step(now){
+        var t = (now - t0) / leg;
+        if (t >= keys.length - 1) { set(50); return; }
+        if (t >= 0) { var i = Math.floor(t); set(keys[i] + (keys[i + 1] - keys[i]) * ease(t - i)); }
+        raf = requestAnimationFrame(step);
+      })(performance.now());
+    };
+    set(50);
+    if ('IntersectionObserver' in window) {
+      var bio = new IntersectionObserver(function(en){ if (en[0].isIntersecting) { sweep(); bio.disconnect(); } }, { threshold: 0.6 });
+      bio.observe(view);
+    }
+  }
+
+  // light / dark, shared with the home page
+  var tg = document.getElementById('themeToggle');
+  var sync = function(){ var d = document.documentElement.getAttribute('data-theme') === 'dark'; tg.setAttribute('aria-pressed', String(d)); tg.setAttribute('aria-label', d ? 'Switch to light mode' : 'Switch to dark mode'); };
+  tg.addEventListener('click', function(){
+    var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    sync();
+  });
+  sync();
+})();
+</script>
+</body>
+</html>

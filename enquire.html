@@ -115,6 +115,12 @@
     -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.8' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
             mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.8' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
   .pk-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);padding:7px 14px;border-radius:999px;background:#E2AA4A;color:#171614;font-size:var(--fs-label);font-weight:700;letter-spacing:var(--track-caps);text-transform:uppercase;white-space:nowrap}
+  .pk-case{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px;min-height:46px;padding:0 18px;border:1px solid rgb(var(--bg-rgb) / .35);border-radius:999px;color:var(--bg);text-decoration:none;font-size:var(--fs-label);font-weight:600;letter-spacing:var(--track-caps);text-transform:uppercase;transition:background var(--t),color var(--t),border-color var(--t)}
+  .pk-case[hidden]{display:none}
+  .pk-case svg{width:14px;height:10px;flex:none;transition:transform var(--t)}
+  .pk-case:hover{background:var(--bg);border-color:var(--bg);color:var(--film)}
+  .pk-case:hover svg{transform:translateX(4px)}
+  .pk-case:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
   .next h3{margin:0 0 14px;font-size:var(--fs-small);font-weight:700;letter-spacing:var(--track-caps);text-transform:uppercase}
   .next ol{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:n}
   .next li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:baseline;color:var(--ink-soft);line-height:1.5}
@@ -136,6 +142,7 @@
           <li>New site services that reduce your website upkeep spend</li>
           <li>A modernised site with better video, photography and user interfaces</li>
         </ul>
+        <a class="pk-case" id="pkCase" href="revamp.html"><span>See the Waggy Tails case study</span><svg viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 5h12M8.5 1.2L12.5 5l-4 3.8"/></svg></a>
       </article>
       <section class="next" aria-labelledby="nextH">
         <h3 id="nextH">What happens next</h3>
@@ -240,6 +247,7 @@
     $('pkList').innerHTML = p.list.map(function(t){ return '<li>' + t + '</li>'; }).join('');
     $('pkBadge').textContent = p.badge;
     $('pkBadge').hidden = !p.badge;
+    $('pkCase').hidden = k !== 'revamp';
     $('sendLabel').textContent = k === 'help' ? 'Send enquiry' : 'Enquire about ' + p.name.replace('!', '');
     document.title = 'Enquire: ' + p.name.replace('!', '') + ' | Matthew Cash';
   }

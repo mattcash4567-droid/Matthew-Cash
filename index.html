@@ -579,6 +579,12 @@
     transition:background var(--t),color var(--t),border-color var(--t);
   }
   .pk-cta svg{width:14px;height:10px;transition:transform var(--t);}
+  .pk-more{margin-top:auto;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;padding:0 20px;border:1px solid var(--pk-line);border-radius:999px;color:var(--pk-fg);text-decoration:none;font-size:var(--fs-label);font-weight:600;letter-spacing:var(--track-caps);text-transform:uppercase;transition:background var(--t),color var(--t),border-color var(--t);}
+  .pk-more svg{width:14px;height:10px;flex:none;transition:transform var(--t);}
+  .pk-more:hover{background:var(--pk-fg);border-color:var(--pk-fg);color:var(--pk-bg);}
+  .pk-more:hover svg{transform:translateX(4px);}
+  .pk-more:focus-visible{outline:2px solid var(--pk-accent);outline-offset:3px;}
+  .pk-more + .pk-cta{margin-top:0;}
   .pk-cta:hover{background:var(--pk-fg);border-color:var(--pk-fg);color:var(--pk-bg);}
   .pk-cta:hover svg{transform:translateX(4px);}
 
@@ -1129,6 +1135,7 @@
                 <li>New site services that reduce your website upkeep spend</li>
                 <li>A modernised site with better video, photography and user interfaces</li>
               </ul>
+              <a class="pk-more" href="revamp.html"><span>See the case study</span><svg viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 5h12M8.5 1.2L12.5 5l-4 3.8"/></svg></a>
               <a class="pk-cta" href="enquire.html#revamp"><span>Start your revamp</span><svg viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 5h12M8.5 1.2L12.5 5l-4 3.8"/></svg></a>
             </div>
           </div>
