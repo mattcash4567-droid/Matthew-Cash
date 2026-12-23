@@ -42,18 +42,18 @@
   .back{display:inline-flex;align-items:center;gap:8px;font-size:var(--fs-small);color:var(--ink-soft);text-decoration:none;white-space:nowrap;transition:color var(--t)}
   .back:hover{color:var(--ink)}
   .back svg{width:12px;height:10px}
-  .theme-toggle{appearance:none;border:0;background:none;color:var(--ink);width:36px;height:36px;display:grid;place-items:center;cursor:pointer;border-radius:50%}
+  .theme-toggle{appearance:none;border:0;background:none;color:var(--ink);width:44px;height:44px;display:grid;place-items:center;cursor:pointer;border-radius:50%}
   .theme-toggle svg{width:18px;height:18px}
   .theme-toggle .moon{display:none}
   :root[data-theme="dark"] .theme-toggle .sun{display:none}
   :root[data-theme="dark"] .theme-toggle .moon{display:block}
   .back:focus-visible,.theme-toggle:focus-visible,.brand:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-  @media (max-width:420px){.brand-tag{display:none}.back span{display:none}}
+  @media (max-width:420px){.brand-tag{display:none}.back span{display:none}.back{justify-content:center;min-width:44px;min-height:44px}.brand{min-height:44px;justify-content:center}}
 </style>
 <header class="top">
   <div class="top-in">
     <a class="brand" href="index.html" aria-label="Matthew Cash, back to the home page"><span class="brand-name">MATTHEW&nbsp;CASH</span><span class="brand-tag">VIDEOGRAPHER / CONTENT CREATOR</span></a>
-    <a class="back" href="index.html#services"><svg viewBox="0 0 12 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 5H1.5M5 1.2L1.2 5 5 8.8"/></svg><span>Back to packages</span></a>
+    <a class="back" href="index.html#services" aria-label="Back to packages"><svg viewBox="0 0 12 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 5H1.5M5 1.2L1.2 5 5 8.8"/></svg><span>Back to packages</span></a>
     <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
       <svg class="sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="10" r="4"/><path d="M10 1.2v2.4M10 16.4v2.4M3.5 3.5l1.7 1.7M14.8 14.8l1.7 1.7M1.2 10h2.4M16.4 10h2.4M3.5 16.5l1.7-1.7M14.8 5.2l1.7-1.7"/></svg>
       <svg class="moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M17.3 11.5A7.3 7.3 0 018 2.2a6.3 6.3 0 109.3 9.3z"/></svg>

@@ -43,13 +43,13 @@
   .back{display:inline-flex;align-items:center;gap:8px;font-size:var(--fs-small);color:var(--ink-soft);text-decoration:none;white-space:nowrap;transition:color var(--t)}
   .back:hover{color:var(--ink)}
   .back svg{width:12px;height:10px}
-  .theme-toggle{appearance:none;border:0;background:none;color:var(--ink);width:36px;height:36px;display:grid;place-items:center;cursor:pointer;border-radius:50%}
+  .theme-toggle{appearance:none;border:0;background:none;color:var(--ink);width:44px;height:44px;display:grid;place-items:center;cursor:pointer;border-radius:50%}
   .theme-toggle svg{width:18px;height:18px}
   .theme-toggle .moon{display:none}
   :root[data-theme="dark"] .theme-toggle .sun{display:none}
   :root[data-theme="dark"] .theme-toggle .moon{display:block}
   .back:focus-visible,.theme-toggle:focus-visible,.brand:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-  @media (max-width:420px){.brand-tag{display:none}.back span{display:none}}
+  @media (max-width:420px){.brand-tag{display:none}.back span{display:none}.back{justify-content:center;min-width:44px;min-height:44px}.brand{min-height:44px;justify-content:center}}
 
   /* the column */
   main{padding-left:max(var(--edge),env(safe-area-inset-left,0px));padding-right:max(var(--edge),env(safe-area-inset-right,0px))}
@@ -144,7 +144,7 @@
   .pill:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
   .pill:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   @media (max-width:960px){.k-logo,.k-colours{grid-column:span 12}}
-  @media (max-width:640px){.logos figure{aspect-ratio:auto;min-height:84px;padding:12px}.swatches{gap:8px}.dogs{justify-content:center;gap:22px 26px}.dogs img{height:calc(var(--h,110px) * .66)}}
+  @media (max-width:640px){.logos figure{aspect-ratio:auto;min-height:84px;padding:12px}.swatches{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px}.swatches i{aspect-ratio:1 / .8}.dogs{justify-content:space-around;gap:18px 14px}.dogs img{height:calc(var(--h,110px) * .54)}}
 
   /* on a phone: a line of text beside the phone scrolling the whole page */
   .on-phone{display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,24vw,300px);gap:28px clamp(28px,6vw,96px);align-items:center}
@@ -152,10 +152,12 @@
   .on-phone figure{margin:0;min-width:0}
   .phone{padding:8px;border-radius:36px;background:#0D0C0B;box-shadow:0 34px 64px -36px var(--drop)}
   .phone video{display:block;width:100%;height:auto;border-radius:28px;background:var(--lilac)}
-  @media (max-width:760px){.on-phone{grid-template-columns:minmax(0,1fr)}.on-phone .ph{width:min(280px,74vw);margin-inline:auto}}
+  @media (max-width:760px){.on-phone{grid-template-columns:minmax(0,1fr)}.on-phone .ph{width:min(240px,66vw);margin-inline:auto}}
+  /* phones: the before and after runs edge to edge, so the two sites are as large as the screen allows */
+  @media (max-width:600px){.compare{margin-inline:calc(-1 * var(--edge))}.compare .win{border-radius:0;box-shadow:0 0 0 1px var(--line)}.compare figcaption{padding-inline:var(--edge)}}
   .hint{margin-top:12px;text-align:center;font-family:var(--mono);font-size:var(--fs-xs);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
   .cap-touch{display:none}
-  @media (hover:none){.cap-hover{display:none}.cap-touch{display:inline}}
+  @media (hover:none),(pointer:coarse){.cap-hover{display:none}.cap-touch{display:inline}}
 
   /* the offer */
   .offer{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px clamp(28px,5vw,72px);padding:clamp(26px,5vw,64px);border-radius:22px;background:var(--film);color:var(--bg)}
@@ -204,7 +206,7 @@
 <header class="top">
   <div class="top-in">
     <a class="brand" href="index.html" aria-label="Matthew Cash, back to the home page"><span class="brand-name">MATTHEW&nbsp;CASH</span><span class="brand-tag">VIDEOGRAPHER / CONTENT CREATOR</span></a>
-    <a class="back" href="index.html#services"><svg viewBox="0 0 12 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 5H1.5M5 1.2L1.2 5 5 8.8"/></svg><span>Back to packages</span></a>
+    <a class="back" href="index.html#services" aria-label="Back to packages"><svg viewBox="0 0 12 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 5H1.5M5 1.2L1.2 5 5 8.8"/></svg><span>Back to packages</span></a>
     <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
       <svg class="sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="10" r="4"/><path d="M10 1.2v2.4M10 16.4v2.4M3.5 3.5l1.7 1.7M14.8 14.8l1.7 1.7M1.2 10h2.4M16.4 10h2.4M3.5 16.5l1.7-1.7M14.8 5.2l1.7-1.7"/></svg>
       <svg class="moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M17.3 11.5A7.3 7.3 0 018 2.2a6.3 6.3 0 109.3 9.3z"/></svg>

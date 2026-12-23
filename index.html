@@ -601,7 +601,7 @@
   .ba-cap{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:34px;}
   .ba-cap p{margin:0;min-width:0;font-family:var(--f-mono);font-size:var(--fs-xs);line-height:1.4;letter-spacing:.04em;text-transform:uppercase;color:var(--pk-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .cap-touch{display:none;}
-  @media (hover:none){.cap-hover{display:none;}.cap-touch{display:inline;}}
+  @media (hover:none),(pointer:coarse){.cap-hover{display:none;}.cap-touch{display:inline;}}
 
   /* ongoing support: a phone whose feed keeps filling up */
   .v-feed{--ar:.88;}
@@ -624,7 +624,7 @@
   .site-footer{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:14px 32px;padding:28px var(--edge) 32px;border-top:1px solid var(--line);font-size:var(--fs-sm);line-height:1.6;color:var(--ink-soft);}
   .ft-lede{max-width:44ch;text-wrap:pretty;}
   .ft-links{display:flex;gap:20px;}
-  .ft-links a{color:var(--ink-soft);text-decoration:none;transition:color var(--t);}
+  .ft-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink-soft);text-decoration:none;transition:color var(--t);}
   .ft-links a:hover{color:var(--accent);}
   .ft-copy{flex-basis:100%;}
 
