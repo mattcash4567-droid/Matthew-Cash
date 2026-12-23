@@ -1289,7 +1289,7 @@
         view.baSweep = function(delay){
           if (played || still) return;
           played = true;
-          var keys = [50, 76, 24, 50], leg = 950, t0 = performance.now() + (delay || 0);
+          var keys = [50, 74, 26, 50], leg = 1500, t0 = performance.now() + (delay || 0);
           var ease = function(t){ return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; };
           (function step(now){
             var t = (now - t0) / leg;
