@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#F8F7F3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap">
 <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
 <style>
   /* Layout: a sticky wordmark bar, then two columns: the chosen package on the left, the enquiry form on the right */
@@ -17,8 +17,8 @@
     --bg:#F8F7F3;--bg-rgb:248 247 243;--stage:#ECEBE7;--ink:#1C1B18;--ink-rgb:28 27 24;--ink-soft:#5B564C;--accent:#935A0E;
     --film:#171614;--amber:#E2AA4A;--field:#FBFAF7;--warn:#B3261E;
     --line:rgb(var(--ink-rgb) / .14);--line-strong:rgb(var(--ink-rgb) / .3);--drop:rgb(28 27 24 / .2);
-    --font:'Archivo','Helvetica Neue',Helvetica,Arial,sans-serif;
-    --fs-label:10px;--fs-small:13px;--fs-body:15px;--fs-h1:clamp(32px,4.3vw,56px);--fs-lede:clamp(18px,2vw,23px);
+    --fs-xs:11px;--fs-sm:14px;--fs-md:16px;--fs-lg:clamp(18px,1.4vw,21px);--fs-xl:clamp(22px,1.9vw,28px);--fs-2xl:clamp(30px,3.2vw,46px);--fs-3xl:clamp(40px,5vw,72px);--wide:112%;--font:'Mona Sans','Helvetica Neue',Helvetica,Arial,sans-serif;
+    --fs-label:var(--fs-xs);--fs-small:var(--fs-sm);--fs-body:var(--fs-md);--fs-h1:var(--fs-3xl);--fs-lede:var(--fs-lg);
     --track-caps:.14em;--track-display:-.015em;--edge:max(16px,clamp(24px,5vw,64px));--t:.25s ease;
   }
   @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151410;--bg-rgb:21 20 16;--stage:#1A1915;--ink:#F1EEE6;--ink-rgb:241 238 230;--ink-soft:#ACA697;--accent:#E2AA4A;--film:#ECEBE7;--amber:#935A0E;--field:#1A1915;--warn:#F2B8B5;--drop:rgb(0 0 0 / .45);color-scheme:dark}}
@@ -26,6 +26,8 @@
   *,*::before,*::after{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:var(--fs-body);line-height:1.55;-webkit-font-smoothing:antialiased}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  /* the big lines use Mona Sans a little wider */
+  :is(h1,.pk h2,.pk-price,.form h2){font-stretch:var(--wide)}
 </style>
 </head>
 <body>
@@ -35,7 +37,7 @@
   .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
   .top-in{display:flex;align-items:center;gap:16px;min-height:56px;padding-left:max(var(--edge),env(safe-area-inset-left,0px));padding-right:max(var(--edge),env(safe-area-inset-right,0px))}
   .brand{display:flex;flex-direction:column;gap:.34em;color:inherit;text-decoration:none;margin-right:auto}
-  .brand-name{font-size:14px;font-weight:700;letter-spacing:.16em;line-height:1.1;white-space:nowrap}
+  .brand-name{font-size:var(--fs-sm);font-weight:700;letter-spacing:.16em;line-height:1.1;white-space:nowrap}
   .brand-tag{font-size:var(--fs-label);font-weight:500;letter-spacing:var(--track-caps);line-height:1.2;white-space:nowrap;color:var(--ink-soft)}
   .back{display:inline-flex;align-items:center;gap:8px;font-size:var(--fs-small);color:var(--ink-soft);text-decoration:none;white-space:nowrap;transition:color var(--t)}
   .back:hover{color:var(--ink)}
@@ -104,10 +106,10 @@
   .pk-edge{display:flex;justify-content:space-between;margin:0 0 18px;font-size:var(--fs-label);font-weight:600;letter-spacing:var(--track-caps);text-transform:uppercase;color:var(--amber)}
   .pk-edge i{display:inline-block;width:0;height:0;border-style:solid;border-width:4px 0 4px 6px;border-color:transparent transparent transparent currentColor;margin:0 6px}
   .pk-tag{margin:0 0 6px;font-size:var(--fs-label);font-weight:600;letter-spacing:var(--track-caps);text-transform:uppercase;color:rgb(var(--bg-rgb) / .68)}
-  .pk h2{margin:0 0 16px;font-size:clamp(22px,2vw,28px);font-weight:500;letter-spacing:var(--track-display);line-height:1.15}
-  .pk-price{margin:0 0 6px;display:flex;align-items:flex-start;gap:2px;font-size:clamp(36px,3.4vw,52px);font-weight:500;letter-spacing:-.035em;line-height:.95;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .pk h2{margin:0 0 16px;font-size:var(--fs-xl);font-weight:500;letter-spacing:var(--track-display);line-height:1.15}
+  .pk-price{margin:0 0 6px;display:flex;align-items:flex-start;gap:2px;font-size:var(--fs-2xl);font-weight:500;letter-spacing:-.035em;line-height:.95;font-variant-numeric:tabular-nums;white-space:nowrap}
   .pk-price small{font-size:.46em;letter-spacing:0;margin-top:.12em}
-  .pk-price.word{font-size:clamp(28px,2.6vw,40px);letter-spacing:var(--track-display)}
+  .pk-price.word{font-size:var(--fs-2xl);letter-spacing:var(--track-display)}
   .pk-per{margin:0 0 20px;font-size:var(--fs-label);font-weight:600;letter-spacing:var(--track-caps);text-transform:uppercase;color:rgb(var(--bg-rgb) / .68)}
   .pk ul{list-style:none;margin:0;padding:18px 0 0;border-top:1px solid rgb(var(--bg-rgb) / .2);display:grid;gap:11px}
   .pk li{position:relative;padding-left:26px;line-height:1.5}
@@ -156,20 +158,20 @@
 
 <style>
   .form{min-width:0;padding:clamp(24px,3vw,40px);border:1px solid var(--line);border-radius:12px;background:var(--stage)}
-  .form h2{margin:0 0 6px;font-size:clamp(22px,2vw,28px);font-weight:500;letter-spacing:var(--track-display);line-height:1.15}
+  .form h2{margin:0 0 6px;font-size:var(--fs-xl);font-weight:500;letter-spacing:var(--track-display);line-height:1.15}
   .form > p{margin:0 0 26px;color:var(--ink-soft)}
   .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
   @media (max-width:560px){.row{grid-template-columns:minmax(0,1fr)}}
   .fld{display:grid;gap:7px;margin-bottom:18px;min-width:0}
   .fld label{font-size:var(--fs-label);font-weight:600;letter-spacing:var(--track-caps);text-transform:uppercase;color:var(--ink-soft)}
   .fld label em{font-style:normal;text-transform:none;letter-spacing:0;font-weight:400}
-  input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;font:400 16px/1.4 var(--font);color:var(--ink);background:var(--field);border:1px solid var(--line-strong);border-radius:8px;padding:12px 14px;transition:border-color var(--t)}
+  input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;font:400 var(--fs-md)/1.4 var(--font);color:var(--ink);background:var(--field);border:1px solid var(--line-strong);border-radius:8px;padding:12px 14px;transition:border-color var(--t)}
   textarea{min-height:140px;resize:vertical}
   select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 20px) 52%,calc(100% - 15px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:40px}
   input:hover,select:hover,textarea:hover{border-color:var(--ink-soft)}
   input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
   [aria-invalid="true"]{border-color:var(--warn)!important}
-  .err{min-height:0;margin:0;font-size:12px;color:var(--warn)}
+  .err{min-height:0;margin:0;font-size:var(--fs-xs);color:var(--warn)}
   .send{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:54px;margin-top:6px;padding:0 24px;border:0;border-radius:999px;cursor:pointer;background:#E2AA4A;color:#171614;font:600 var(--fs-label)/1 var(--font);letter-spacing:var(--track-caps);text-transform:uppercase;transition:background var(--t),color var(--t)}
   .send svg{width:14px;height:10px;transition:transform var(--t)}
   .send:hover{background:var(--ink);color:var(--bg)}
@@ -178,7 +180,7 @@
   .after{margin-top:20px;padding:18px 20px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
   .after p{margin:0 0 12px}
   .after .addr{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-  .after code{font:600 14px var(--font);user-select:all}
+  .after code{font:600 var(--fs-sm) var(--font);user-select:all}
   .ghost{appearance:none;cursor:pointer;min-height:38px;padding:0 16px;border:1px solid var(--line-strong);border-radius:999px;background:transparent;color:var(--ink);font:600 var(--fs-label) var(--font);letter-spacing:var(--track-caps);text-transform:uppercase}
   .ghost:hover{border-color:var(--ink)}
   .ghost:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
