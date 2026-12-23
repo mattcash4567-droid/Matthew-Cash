@@ -1057,12 +1057,12 @@
     <div class="sv-top">
       <div class="sv-copy">
         <p class="sv-title">Pick your package.</p>
-        <p class="sv-lede">From one standout film to a complete marketing revamp.</p>
+        <p class="sv-lede">From one standout film to a whole new website.</p>
       </div>
       <div class="sv-pick" role="group" aria-label="What do you need?">
         <span class="sv-pick-label">I need</span>
         <button type="button" data-pk="basic" aria-pressed="false">A film for my website</button>
-        <button type="button" data-pk="revamp" aria-pressed="true">A full brand refresh</button>
+        <button type="button" data-pk="revamp" aria-pressed="true">A new website</button>
         <button type="button" data-pk="ongoing" aria-pressed="false">Content every month</button>
       </div>
     </div>
@@ -1105,7 +1105,7 @@
           <span class="pk-face-in">
             <span class="pk-face-n">02</span>
             <span class="pk-face-plus" aria-hidden="true"></span>
-            <span class="pk-face-name">Marketing revamp!</span>
+            <span class="pk-face-name">Web services</span>
             <span class="pk-face-meta"><span class="pk-face-rec">Recommended</span><span class="pk-face-price">&pound;1,400&ndash;2,850</span></span>
           </span>
         </button>
@@ -1126,7 +1126,7 @@
             </div></div>
             <div class="pk-info">
               <p class="pk-tag">Package 2<span class="pk-rec">Recommended</span></p>
-              <h3 id="pk2" tabindex="-1"><span>Marketing revamp!</span></h3>
+              <h3 id="pk2" tabindex="-1"><span>Web services</span></h3>
               <p class="pk-price"><span><small>&pound;</small>1,400&ndash;2,850</span></p>
               <p class="pk-per">Per project</p>
               <ul>
@@ -1136,7 +1136,7 @@
                 <li>A modernised site with better video, photography and user interfaces</li>
               </ul>
               <a class="pk-more" href="revamp.html"><span>See the case study</span><svg viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 5h12M8.5 1.2L12.5 5l-4 3.8"/></svg></a>
-              <a class="pk-cta" href="enquire.html#revamp"><span>Start your revamp</span><svg viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 5h12M8.5 1.2L12.5 5l-4 3.8"/></svg></a>
+              <a class="pk-cta" href="enquire.html#revamp"><span>Start your project</span><svg viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 5h12M8.5 1.2L12.5 5l-4 3.8"/></svg></a>
             </div>
           </div>
         </div></div>
@@ -2446,7 +2446,8 @@
       var measure = function(){
         hdr = bar ? Math.max(0, Math.round(bar.getBoundingClientRect().bottom)) : 56;
         root.style.setProperty('--hdr', hdr + 'px');
-        ap.classList.toggle('is-stage', window.innerHeight >= 500);
+        var tall = window.innerHeight > (window.screen && screen.height ? screen.height : window.innerHeight) * 1.3;   // a frame as tall as the page never scrolls
+        ap.classList.toggle('is-stage', window.innerHeight >= 500 && !tall);
         cur = -2;
       };
       var update = function(){

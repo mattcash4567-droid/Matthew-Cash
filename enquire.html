@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Enquire | Matthew Cash</title>
 <meta name="claude:search" content="The enquiry page of a videographer's portfolio site. A visitor picks one of three service packages, sees what it includes and its price, fills in their name, email, business and timeline, and opens a ready-written email. Warm off-white page with a black film-strip card for the chosen package. Also called a contact form or booking page.">
-<meta name="description" content="Enquire about a video, marketing revamp or ongoing content package with Matthew Cash, videographer in Oxford.">
+<meta name="description" content="Enquire about a video, web services or ongoing content package with Matthew Cash, videographer in Oxford.">
 <meta name="theme-color" content="#F8F7F3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -77,12 +77,12 @@
 <main>
   <section class="intro">
     <p class="eyebrow">Enquiry</p>
-    <h1 id="headline">Let&rsquo;s talk about your Marketing revamp.</h1>
+    <h1 id="headline">Let&rsquo;s talk about your website.</h1>
     <p class="lede">Tell me a little about your brand and I&rsquo;ll get back to you to talk it through.</p>
     <fieldset class="pick" id="pick">
       <legend>Package</legend>
       <label><input type="radio" name="package" id="pk-basic" value="basic"><span>Video services</span></label>
-      <label><input type="radio" name="package" id="pk-revamp" value="revamp" checked><span>Marketing revamp</span></label>
+      <label><input type="radio" name="package" id="pk-revamp" value="revamp" checked><span>Web services</span></label>
       <label><input type="radio" name="package" id="pk-ongoing" value="ongoing"><span>Ongoing support</span></label>
       <label><input type="radio" name="package" id="pk-help" value="help"><span>Not sure yet</span></label>
     </fieldset>
@@ -133,7 +133,7 @@
         <span class="pk-badge" id="pkBadge">Recommended</span>
         <p class="pk-edge"><span>Cash Creative</span><span id="pkNum">02<i></i>02A</span></p>
         <p class="pk-tag" id="pkTag">Package 2</p>
-        <h2 id="pkName">Marketing revamp!</h2>
+        <h2 id="pkName">Web services</h2>
         <p class="pk-price" id="pkPrice"><small>&pound;</small>1,400&ndash;2,850</p>
         <p class="pk-per" id="pkPer">Per project</p>
         <ul id="pkList">
@@ -222,12 +222,12 @@
   var PK = {
     basic:  { name:'Video services', head:'your video', tag:'Basic', num:'01', price:'<small>&pound;</small>300&ndash;600', word:false, per:'Per project', badge:'',
               list:['A main website video','Up to 3 mini socials cut from the main video'], plain:'Video services package (£300–600)' },
-    revamp: { name:'Marketing revamp!', head:'your Marketing revamp', tag:'Package 2', num:'02', price:'<small>&pound;</small>1,400&ndash;2,850', word:false, per:'Per project', badge:'Recommended',
-              list:['Video services','Photo services from our in-house photographer','New site services that reduce your website upkeep spend','A modernised site with better video, photography and user interfaces'], plain:'Marketing revamp package (£1,400–2,850)' },
+    revamp: { name:'Web services', head:'your website', tag:'Package 2', num:'02', price:'<small>&pound;</small>1,400&ndash;2,850', word:false, per:'Per project', badge:'Recommended',
+              list:['Video services','Photo services from our in-house photographer','New site services that reduce your website upkeep spend','A modernised site with better video, photography and user interfaces'], plain:'Web services package (£1,400–2,850)' },
     ongoing:{ name:'Ongoing support', head:'ongoing support', tag:'Premium', num:'03', price:'On enquiry', word:true, per:'Monthly, ongoing', badge:'',
               list:['Ongoing socials','1 dedicated shoot a month','Services to optimise your social impact'], plain:'Ongoing support package' },
     help:   { name:'Not sure yet', head:'your project', tag:'Help me choose', num:'00', price:'Let&rsquo;s chat', word:true, per:'I&rsquo;ll recommend a package', badge:'',
-              list:['Video services, from &pound;300','Marketing revamp, &pound;1,400&ndash;2,850','Ongoing support, on enquiry'], plain:'help choosing a package' }
+              list:['Video services, from &pound;300','Web services, &pound;1,400&ndash;2,850','Ongoing support, on enquiry'], plain:'help choosing a package' }
   };
   var $ = function(id){ return document.getElementById(id); };
   var current = 'revamp';
