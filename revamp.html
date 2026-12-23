@@ -12,8 +12,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fragment+Mono&display=swap">
 <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
 <style>
-  /* Layout: a sticky wordmark bar, then one centred column of case-study sections: the before and after,
-     the brief, what changed, the moving parts, the van, the brand kit, more of the site, the offer, the next case */
+  /* Layout: a sticky wordmark bar, then one centred column: the before and after, the whole site on a laptop
+     and a phone, the paw trail and the wag, the van, the brand kit, the offer and the next case */
   :root{
     --bg:#F8F7F3;--bg-rgb:248 247 243;--stage:#ECEBE7;--ink:#1C1B18;--ink-rgb:28 27 24;--ink-soft:#5B564C;--accent:#935A0E;
     --film:#171614;--amber:#E2AA4A;--on-amber:#171614;
@@ -92,34 +92,14 @@
   .compare figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;margin-top:14px;font-size:var(--fs-small);color:var(--ink-soft)}
   .compare figcaption b{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
 
-  /* the brief */
-  .brief{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px clamp(24px,5vw,72px)}
-  .brief h2{margin-bottom:0}
-  .brief p{margin:0 0 1em;max-width:56ch;font-size:clamp(17px,1.7vw,21px);line-height:1.55;text-wrap:pretty}
-  .brief p:last-child{margin-bottom:0}
-  @media (max-width:860px){.brief{grid-template-columns:minmax(0,1fr)}}
-
-  /* what changed */
-  .choices{margin:clamp(28px,4vw,48px) 0 0;padding:0;list-style:none}
-  .choice{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px clamp(28px,5vw,72px);align-items:center;padding-block:clamp(32px,5vw,64px);border-top:1px solid var(--line)}
-  .choice:nth-child(even) .media{order:-1}
-  .choice-n{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--accent)}
-  .choice h3{margin:10px 0 14px;font-size:clamp(24px,2.8vw,40px);font-weight:500;line-height:1.06;letter-spacing:-.03em;text-wrap:balance}
-  .choice p{margin:0;max-width:44ch;font-size:16px;line-height:1.6;color:var(--ink-soft);text-wrap:pretty}
-  .choice .media{min-width:0}
-  @media (max-width:860px){.choice{grid-template-columns:minmax(0,1fr)}.choice:nth-child(even) .media{order:0}}
-
-  /* the moving parts: the paw trail, then three little loops on the site's own lilac */
-  .trail{margin:clamp(32px,4vw,48px) 0 0}
-  .trail figcaption,.move figcaption{font-size:14px;line-height:1.5;color:var(--ink-soft)}
-  .trail figcaption{margin-top:14px;max-width:60ch}
+  /* the details: the paw trail beside the wag */
+  .moves{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(14px,2vw,24px);align-items:start;margin-top:clamp(28px,4vw,44px)}
+  .trail,.move{margin:0;min-width:0}
+  .trail figcaption,.move figcaption{margin-top:12px;font-size:14px;line-height:1.5;color:var(--ink-soft)}
   .trail figcaption b,.move figcaption b{display:block;margin-bottom:2px;font-weight:600;color:var(--ink)}
-  .moves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:clamp(20px,3vw,32px)}
-  .move{margin:0;min-width:0;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
-  .move .tile{display:grid;place-items:center;aspect-ratio:16 / 10;background:var(--tile,var(--lilac))}
+  .move .tile{display:grid;place-items:center;aspect-ratio:1200 / 780;border-radius:12px;overflow:hidden;background:var(--lilac);box-shadow:0 0 0 1px var(--line)}
   .move img{display:block;width:100%;height:100%;object-fit:contain}
-  .move figcaption{padding:14px 16px 16px;background:var(--bg)}
-  @media (max-width:860px){.moves{grid-template-columns:minmax(0,1fr)}}
+  @media (max-width:760px){.moves{grid-template-columns:minmax(0,1fr)}}
 
   /* the van: five views in a strip that snaps, with arrows and thumbnails */
   .van{margin-top:clamp(28px,4vw,44px)}
@@ -144,53 +124,35 @@
   .van-arrow:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   @media (max-width:600px){.van-slide figcaption{position:static;max-width:none;margin:0;border-radius:0;background:var(--bg);color:var(--ink-soft);padding:12px 2px 0}.van-track{border-radius:14px}}
 
-  /* the brand kit: a grid of tiles, one per part of the kit */
+  /* the brand kit: the logo, the colours and the drawn dogs */
   .kit{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);margin-top:clamp(28px,4vw,44px)}
   .tile-k{min-width:0;margin:0;padding:clamp(16px,2.2vw,26px);border-radius:16px;background:var(--lilac);color:var(--plum)}
   .tile-k > .label{margin-bottom:16px;color:var(--plum)}
-  .k-logo{grid-column:span 12}
-  .k-colours{grid-column:span 7;background:var(--bg);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+  .k-logo{grid-column:span 7}
+  .k-colours{grid-column:span 5;background:var(--bg);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
   .k-colours > .label{color:var(--ink-soft)}
-  .k-icons{grid-column:span 5}
   .k-dogs{grid-column:span 12;background:var(--lavender)}
-  .k-scene{grid-column:span 8;padding:0;overflow:hidden;position:relative;background:var(--slate)}
-  .k-scene img{display:block;width:100%;height:auto}
-  .k-scene .label{position:absolute;left:clamp(16px,2.2vw,26px);top:clamp(14px,2vw,22px);color:var(--plum)}
-  .k-shapes{grid-column:span 4}
-  .k-photos{grid-column:span 12;background:var(--bg);box-shadow:0 0 0 1px var(--line)}
-  .k-photos > .label{color:var(--ink-soft)}
-  .logos{display:grid;grid-template-columns:1.1fr 1.25fr 1fr;grid-template-rows:auto auto;grid-auto-flow:column;gap:clamp(10px,1.4vw,16px)}
-  .logos figure{margin:0;min-width:0;display:grid;place-items:center;aspect-ratio:16 / 7;padding:clamp(12px,2vw,26px);border-radius:12px;background:#fff}
+  .logos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.4vw,16px)}
+  .logos figure{margin:0;min-width:0;display:grid;place-items:center;aspect-ratio:16 / 9;padding:clamp(12px,2vw,24px);border-radius:12px;background:#fff}
   .logos figure.on-dark{background:var(--slate)}
   .logos img{display:block;width:100%;height:auto;max-height:100%;object-fit:contain}
   .swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
   .swatches li{min-width:0}
-  .swatches i{display:block;aspect-ratio:1 / 1.2;border-radius:10px;background:var(--c);box-shadow:inset 0 0 0 1px rgb(0 0 0 / .08)}
+  .swatches i{display:block;aspect-ratio:1 / 1.25;border-radius:10px;background:var(--c);box-shadow:inset 0 0 0 1px rgb(0 0 0 / .08)}
   .swatches b{display:block;margin-top:9px;font-size:13px;font-weight:600}
   .swatches span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.04em;color:var(--ink-soft);text-transform:uppercase}
-  .swatches small{display:block;margin-top:4px;font-size:12px;line-height:1.35;color:var(--ink-soft)}
-  .k-colours .type{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:14px;line-height:1.5;color:var(--ink-soft)}
-  .k-colours .type b{color:var(--ink);font-weight:600}
-  .icons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
-  .icons li{text-align:center;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase}
-  .icons img{display:block;width:min(100%,92px);height:auto;margin:0 auto 6px}
   .dogs{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:22px clamp(12px,1.8vw,26px);margin:0;padding:6px 0 2px;list-style:none}
   .dogs li{flex:none;text-align:center}
   .dogs img{display:block;height:var(--h,110px);width:auto;margin:0 auto}
   .dogs span{display:block;margin-top:10px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase}
-  .shapes{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 18px}
-  .shapes img{display:block;height:var(--h,48px);width:auto}
-  .shapes .paws-line{flex:0 0 100%;height:auto;width:100%;max-width:100%}
-  .photos{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
-  .photos img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:10px;background:var(--lilac)}
   .board{grid-column:span 12;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px clamp(16px,2.2vw,26px);border-radius:16px;box-shadow:0 0 0 1px var(--line)}
   .board p{margin:0;font-size:15px;color:var(--ink-soft)}
   .pill{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0 18px;border:1px solid var(--line-strong);border-radius:999px;color:var(--ink);text-decoration:none;font-size:var(--fs-label);font-weight:600;letter-spacing:var(--track-caps);text-transform:uppercase;transition:background var(--t),color var(--t),border-color var(--t)}
   .pill svg{width:14px;height:10px}
   .pill:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
   .pill:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-  @media (max-width:960px){.k-colours,.k-icons,.k-scene,.k-shapes{grid-column:span 12}.photos{grid-template-columns:repeat(4,minmax(0,1fr))}}
-  @media (max-width:640px){.logos{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-flow:row}.logos figure{aspect-ratio:auto;min-height:72px;padding:12px}.swatches{grid-template-columns:repeat(3,minmax(0,1fr))}.photos{grid-template-columns:repeat(3,minmax(0,1fr))}.dogs{justify-content:center;gap:22px 26px}.dogs img{height:calc(var(--h,110px) * .66)}}
+  @media (max-width:960px){.k-logo,.k-colours{grid-column:span 12}}
+  @media (max-width:640px){.logos figure{aspect-ratio:auto;min-height:84px;padding:12px}.swatches{gap:8px}.dogs{justify-content:center;gap:22px 26px}.dogs img{height:calc(var(--h,110px) * .66)}}
 
   /* more of the site: a desktop window and a phone, each scrolling the whole page */
   .more{display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,22vw,290px);gap:clamp(20px,3vw,44px);align-items:end;margin-top:clamp(28px,4vw,44px)}
@@ -281,79 +243,38 @@
     </figure>
   </section>
 
-  <section class="sec wrap" aria-labelledby="briefHead">
-    <div class="brief">
-      <div><p class="label">The brief</p><h2 id="briefHead">Fill the first walks before launch.</h2></div>
-      <div>
-        <p>The site has one job: get owners to register their interest before the first walk. The brand around it had to work just as hard on the van, out on the road.</p>
-        <p>The old one-page site already had the right details, and they all stayed: Emma&rsquo;s story, the day, the prices, the areas and the FAQs. What it lacked was a first screen that said &ldquo;dogs&rdquo;. It opened on a dark landscape photo with thin centred text and no menu.</p>
-      </div>
+  <section class="sec wrap" aria-labelledby="moreHead">
+    <p class="label">The site</p>
+    <h2 id="moreHead">The whole page, on a laptop and a phone.</h2>
+    <div class="more">
+      <figure>
+        <div class="win">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">websterswaggytails.co.uk</span></div>
+          <video data-loop muted loop playsinline preload="none" width="1200" height="750" poster="work/waggy-tails/desk.webp" aria-label="Scrolling the whole new site on a laptop, stopping at each section" src="work/waggy-tails/desk.mp4"></video>
+        </div>
+        <figcaption>Laptop</figcaption>
+      </figure>
+      <figure class="ph">
+        <div class="phone"><video data-loop muted loop playsinline preload="none" width="480" height="1038" poster="work/waggy-tails/phone.webp" aria-label="Scrolling the whole new site on a phone, stopping at each section" src="work/waggy-tails/phone.mp4"></video></div>
+        <figcaption style="text-align:center">Phone</figcaption>
+      </figure>
     </div>
   </section>
 
-  <section class="sec wrap" aria-labelledby="choicesHead">
-    <p class="label">Revamp choices</p>
-    <h2 id="choicesHead">What changed.</h2>
-    <ol class="choices">
-      <li class="choice">
-        <div>
-          <span class="choice-n">01</span>
-          <h3>The whole day, from the van to bedtime.</h3>
-          <p>Seven steps, each with its own icon, from the 7:30am pickup in a ventilated van, with a crate of their own and fresh water, through two walks and a nap, to home and straight to bed.</p>
-        </div>
-        <div class="media win">
-          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">websterswaggytails.co.uk/#day</span></div>
-          <img src="work/waggy-tails/still-day.webp" width="1140" height="820" loading="lazy" alt="The day out section: One day out, two good walks, starting with the van pickup at 7:30am">
-        </div>
-      </li>
-      <li class="choice">
-        <div>
-          <span class="choice-n">02</span>
-          <h3>Safety where owners look for it.</h3>
-          <p>Quiet places, six dogs at most, long lines for new dogs, GPS on every walk and a secure van with locked crates, all in one dark band that&rsquo;s hard to miss.</p>
-        </div>
-        <div class="media win">
-          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">websterswaggytails.co.uk/#safe</span></div>
-          <img src="work/waggy-tails/still-safe.webp" width="1140" height="716" loading="lazy" alt="How I keep them safe: quiet places, six dogs at most, long lines first, on lead if you&rsquo;d rather, every walk tracked, a secure van, trained and covered">
-        </div>
-      </li>
-      <li class="choice">
-        <div>
-          <span class="choice-n">03</span>
-          <h3>Sign-ups with nothing to host.</h3>
-          <p>The register form writes a ready-filled email for the owner to send, so there&rsquo;s no form service or server to pay for, and every enquiry lands in Emma&rsquo;s inbox.</p>
-        </div>
-        <div class="media win">
-          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">websterswaggytails.co.uk/#register</span></div>
-          <img src="work/waggy-tails/still-register.webp" width="1140" height="860" loading="lazy" alt="The register section: Ready to get those tails wagging? with the sign-up form">
-        </div>
-      </li>
-    </ol>
-  </section>
-
   <section class="sec wrap" aria-labelledby="movesHead">
-    <p class="label">The moving parts</p>
+    <p class="label">The details</p>
     <h2 id="movesHead">A trail of paws, and dogs that move.</h2>
-    <p class="intro">Paw prints follow your scroll down the page, and every drawn dog wags when it comes into view or when you touch it.</p>
-    <figure class="trail">
-      <div class="win">
-        <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">websterswaggytails.co.uk/#day</span></div>
-        <video data-loop muted loop playsinline preload="none" width="1200" height="750" poster="work/waggy-tails/trail.webp" aria-label="Scrolling slowly down the day out section: paw prints walk down beside the cards and fade behind" src="work/waggy-tails/trail.mp4"></video>
-      </div>
-      <figcaption><b>The paw trail</b>Prints walk beside each block, fade a few steps behind, and turn round when you scroll back up.</figcaption>
-    </figure>
     <div class="moves">
-      <figure class="move">
-        <div class="tile"><picture><source srcset="work/waggy-tails/nap.webp" media="(prefers-reduced-motion: reduce)"><img src="work/waggy-tails/nap.gif" width="520" height="286" loading="lazy" alt="A drawn dog asleep, breathing slowly as z's drift up"></picture></div>
-        <figcaption><b>The napper</b>Breathes slowly while the z&rsquo;s drift up, beside &ldquo;a nap and a cuddle&rdquo;.</figcaption>
+      <figure class="trail">
+        <div class="win">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">websterswaggytails.co.uk/#day</span></div>
+          <video data-loop muted loop playsinline preload="none" width="1200" height="750" poster="work/waggy-tails/trail.webp" aria-label="Scrolling slowly down the day out section: paw prints walk down beside the cards and fade behind" src="work/waggy-tails/trail.mp4"></video>
+        </div>
+        <figcaption><b>The paw trail</b>Prints follow your scroll down the page.</figcaption>
       </figure>
       <figure class="move">
         <div class="tile"><picture><source srcset="work/waggy-tails/wag.webp" media="(prefers-reduced-motion: reduce)"><img src="work/waggy-tails/wag.gif" width="560" height="319" loading="lazy" alt="A pointer touches a drawn dog and its tail wags"></picture></div>
         <figcaption><b>The wag</b>Touch a dog, or tap it on a phone, and its tail goes.</figcaption>
-      </figure>
-      <figure class="move" style="--tile:var(--lavender)">
-        <div class="tile"><picture><source srcset="work/waggy-tails/ears.webp" media="(prefers-reduced-motion: reduce)"><img src="work/waggy-tails/ears.gif" width="720" height="246" loading="lazy" alt="A drawn dog pops up over the FAQs heading"></picture></div>
-        <figcaption><b>The peeker</b>Pops up over the FAQs the first time you reach them.</figcaption>
       </figure>
     </div>
   </section>
@@ -361,7 +282,7 @@
   <section class="sec wrap" aria-labelledby="vanHead">
     <p class="label">The van</p>
     <h2 id="vanHead">The van, wrapped to match.</h2>
-    <p class="intro">The brand&rsquo;s hills, drawn dogs and paw prints wrap Emma&rsquo;s van, with the web address down both sides, the phone number on the back and paw prints walking over the roof.</p>
+    <p class="intro">Hills, drawn dogs and paw prints all the way round, with the web address down both sides.</p>
     <div class="van">
       <div class="van-track" id="vanTrack" tabindex="0" aria-label="The van from five sides. Use the arrow keys to move between them.">
         <figure class="van-slide"><img src="work/waggy-tails/kit/van-drivers-side.webp" width="1600" height="1067" alt="The driver&rsquo;s side of the van: the logo with Woodland walks for small groups of dogs, drawn dogs running across purple hills, and the web address"><figcaption><b>Driver&rsquo;s side</b><span>Woodland walks for small groups of dogs</span></figcaption></figure>
@@ -387,39 +308,22 @@
   <section class="sec wrap" aria-labelledby="kitHead">
     <p class="label">The brand kit</p>
     <h2 id="kitHead">One kit for the site, the van and everything after.</h2>
-    <p class="intro">Logos, colours, icons, drawn dogs, shapes, scenery and photos, each as SVG and PNG, with a light set of dogs for dark backgrounds.</p>
     <div class="kit">
       <div class="tile-k k-logo">
         <p class="label">Logo</p>
         <div class="logos">
-          <figure><img src="work/waggy-tails/kit/logo-two-lines-plum.webp" width="1000" height="283" loading="lazy" alt="Webster&rsquo;s Waggy Tails logo on two lines"></figure>
-          <figure class="on-dark"><img src="work/waggy-tails/kit/logo-two-lines-lilac.webp" width="1000" height="283" loading="lazy" alt="The two-line logo in lilac, for dark backgrounds"></figure>
           <figure><img src="work/waggy-tails/kit/logo-with-strapline-plum.webp" width="1000" height="323" loading="lazy" alt="Webster&rsquo;s Waggy Tails logo with the strapline Woodland walks for small groups of dogs"></figure>
           <figure class="on-dark"><img src="work/waggy-tails/kit/logo-with-strapline-lilac.webp" width="1000" height="323" loading="lazy" alt="The logo with strapline in lilac, for dark backgrounds"></figure>
-          <figure><img src="work/waggy-tails/kit/logo-one-line-plum.webp" width="1200" height="101" loading="lazy" alt="Webster&rsquo;s Waggy Tails logo on one line"></figure>
-          <figure class="on-dark"><img src="work/waggy-tails/kit/logo-one-line-lilac.webp" width="1200" height="101" loading="lazy" alt="The one-line logo in lilac, for dark backgrounds"></figure>
         </div>
       </div>
       <div class="tile-k k-colours">
         <p class="label">Colours</p>
         <ul class="swatches">
-          <li><i style="--c:#F8F1FF"></i><b>Lilac</b><span>#F8F1FF</span><small>Main background</small></li>
-          <li><i style="--c:#DECDF5"></i><b>Lavender</b><span>#DECDF5</span><small>Second sections</small></li>
-          <li><i style="--c:#C285B0"></i><b>Mauve</b><span>#C285B0</span><small>Accents, paw prints</small></li>
-          <li><i style="--c:#656176"></i><b>Slate</b><span>#656176</span><small>Dark bands, buttons</small></li>
-          <li><i style="--c:#534D56"></i><b>Plum</b><span>#534D56</span><small>Headings, text</small></li>
-        </ul>
-        <p class="type"><b>Type:</b> Phluff for the logo and headings, Nunito for reading.</p>
-      </div>
-      <div class="tile-k k-icons">
-        <p class="label">Icons</p>
-        <ul class="icons">
-          <li><img src="work/waggy-tails/kit/icon-van.webp" width="220" height="220" loading="lazy" alt="">Van</li>
-          <li><img src="work/waggy-tails/kit/icon-woods.webp" width="220" height="220" loading="lazy" alt="">Woods</li>
-          <li><img src="work/waggy-tails/kit/icon-nap.webp" width="220" height="220" loading="lazy" alt="">Nap</li>
-          <li><img src="work/waggy-tails/kit/icon-sniff.webp" width="220" height="220" loading="lazy" alt="">Sniff</li>
-          <li><img src="work/waggy-tails/kit/icon-rinse.webp" width="220" height="220" loading="lazy" alt="">Rinse</li>
-          <li><img src="work/waggy-tails/kit/icon-home.webp" width="220" height="220" loading="lazy" alt="">Home</li>
+          <li><i style="--c:#F8F1FF"></i><b>Lilac</b><span>#F8F1FF</span></li>
+          <li><i style="--c:#DECDF5"></i><b>Lavender</b><span>#DECDF5</span></li>
+          <li><i style="--c:#C285B0"></i><b>Mauve</b><span>#C285B0</span></li>
+          <li><i style="--c:#656176"></i><b>Slate</b><span>#656176</span></li>
+          <li><i style="--c:#534D56"></i><b>Plum</b><span>#534D56</span></li>
         </ul>
       </div>
       <div class="tile-k k-dogs">
@@ -434,56 +338,10 @@
           <li style="--h:130px"><img src="work/waggy-tails/kit/dog-look-round.webp" loading="lazy" alt="A drawn dog sitting with its back turned, looking round"><span>Look round</span></li>
         </ul>
       </div>
-      <figure class="tile-k k-scene">
-        <img src="work/waggy-tails/kit/hills-with-dogs.webp" width="1600" height="900" loading="lazy" alt="Scenery: purple hills with trees and drawn dogs running along a paw-printed path">
-        <figcaption class="label">Scenery, in the van&rsquo;s deeper colours</figcaption>
-      </figure>
-      <div class="tile-k k-shapes">
-        <p class="label">Paw prints and shapes</p>
-        <div class="shapes">
-          <img src="work/waggy-tails/kit/paw-plum.webp" style="--h:52px" loading="lazy" alt="A plum paw print">
-          <img src="work/waggy-tails/kit/paw-mauve.webp" style="--h:52px" loading="lazy" alt="A mauve paw print">
-          <img src="work/waggy-tails/kit/paw-lavender.webp" style="--h:52px" loading="lazy" alt="A lavender paw print">
-          <img src="work/waggy-tails/kit/bone-mauve.webp" style="--h:34px" loading="lazy" alt="A mauve bone">
-          <img src="work/waggy-tails/kit/bone-lavender.webp" style="--h:34px" loading="lazy" alt="A lavender bone">
-          <img src="work/waggy-tails/kit/bubble-shape.webp" style="--h:56px" loading="lazy" alt="The rounded photo shape">
-          <img class="paws-line" src="work/waggy-tails/kit/paw-trail-mauve.webp" loading="lazy" alt="A trail of mauve paw prints">
-        </div>
-      </div>
-      <div class="tile-k k-photos">
-        <p class="label">Photos, cropped for the site</p>
-        <ul class="photos">
-          <li><img src="work/waggy-tails/kit/labrador-on-hilltop-website-crop.webp" width="560" height="560" loading="lazy" alt="A black Labrador on a hilltop"></li>
-          <li><img src="work/waggy-tails/kit/emma-with-spaniel-website-crop.webp" width="560" height="560" loading="lazy" alt="Emma holding a spaniel on a grassy hillside"></li>
-          <li><img src="work/waggy-tails/kit/dogs-splashing-in-river.webp" width="560" height="560" loading="lazy" alt="Two dogs splashing in a river"></li>
-          <li><img src="work/waggy-tails/kit/spaniels-on-riverbank.webp" width="560" height="560" loading="lazy" alt="Two spaniels on a riverbank"></li>
-          <li><img src="work/waggy-tails/kit/spaniel-in-snow.webp" width="560" height="560" loading="lazy" alt="A spaniel in the snow"></li>
-          <li><img src="work/waggy-tails/kit/labrador-on-bench.webp" width="560" height="560" loading="lazy" alt="A black Labrador on a bench"></li>
-          <li><img src="work/waggy-tails/kit/dogs-paddling.webp" width="560" height="560" loading="lazy" alt="Two spaniels paddling"></li>
-        </ul>
-      </div>
       <div class="board">
         <p>Every file in the kit, on one board.</p>
         <a class="pill" href="work/waggy-tails/kit/overview.webp" target="_blank" rel="noopener"><span>Open the full kit</span><svg viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 5h12M8.5 1.2L12.5 5l-4 3.8"/></svg></a>
       </div>
-    </div>
-  </section>
-
-  <section class="sec wrap" aria-labelledby="moreHead">
-    <p class="label">More of the site</p>
-    <h2 id="moreHead">The whole page, on a laptop and a phone.</h2>
-    <div class="more">
-      <figure>
-        <div class="win">
-          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">websterswaggytails.co.uk</span></div>
-          <video data-loop muted loop playsinline preload="none" width="1200" height="750" poster="work/waggy-tails/desk.webp" aria-label="Scrolling the whole new site on a laptop, stopping at each section" src="work/waggy-tails/desk.mp4"></video>
-        </div>
-        <figcaption>Laptop</figcaption>
-      </figure>
-      <figure class="ph">
-        <div class="phone"><video data-loop muted loop playsinline preload="none" width="480" height="1038" poster="work/waggy-tails/phone.webp" aria-label="Scrolling the whole new site on a phone, stopping at each section" src="work/waggy-tails/phone.mp4"></video></div>
-        <figcaption style="text-align:center">Phone</figcaption>
-      </figure>
     </div>
   </section>
 
