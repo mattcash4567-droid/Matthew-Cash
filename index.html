@@ -79,19 +79,7 @@
   }
   @media (max-width:680px){:root{--btn:40px;}}
 
-  /* ---------- loader ---------- */
-  .preloader{
-    position:fixed;inset:0;z-index:9999;
-    background:var(--bg);color:var(--ink);
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
-    transition:opacity .5s ease,visibility .5s ease;
-    animation:preloader-failsafe .5s ease 7s forwards;       /* last resort, no scripts needed: it fades itself out */
-  }
-  .preloader.is-hidden{opacity:0;visibility:hidden;pointer-events:none;}
-  @keyframes preloader-failsafe{to{opacity:0;visibility:hidden;pointer-events:none;}}
-  .preloader-reel{width:64px;height:64px;animation:preloader-spin 1.6s linear infinite;}
   @keyframes preloader-spin{to{transform:rotate(360deg);}}
-  .preloader-label{font-size:var(--fs-small);font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--ink-soft);}
 
   /* ---------- base ---------- */
   *{box-sizing:border-box;}
@@ -662,58 +650,18 @@
   .film-title{letter-spacing:-.01em;}
 </style>
 <noscript><style>
-  .preloader{display:none;}
   .nav-index{display:none;}
   .contact-note{opacity:1;filter:none;transform:none;}
 </style></noscript>
 </head>
 <body>
 
-<div id="preloader" class="preloader" aria-hidden="true">
-  <svg class="preloader-reel" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="9"/>
-    <g fill="currentColor">
-      <g transform="translate(60,28)">
-        <circle r="15"/>
-      </g>
-      <g transform="translate(87.7,44)">
-        <circle r="15"/>
-      </g>
-      <g transform="translate(87.7,76)">
-        <circle r="15"/>
-      </g>
-      <g transform="translate(60,92)">
-        <circle r="15"/>
-      </g>
-      <g transform="translate(32.3,76)">
-        <circle r="15"/>
-      </g>
-      <g transform="translate(32.3,44)">
-        <circle r="15"/>
-      </g>
-    </g>
-    <circle cx="60" cy="60" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
-    <circle cx="60" cy="60" r="5" fill="currentColor"/>
-  </svg>
-  <p class="preloader-label">Loading</p>
-</div>
 <script>
   // light by default on every page; dark only after the visitor picks it with the toggle, and that choice carries across pages (applied first, before anything paints)
   document.documentElement.setAttribute('data-theme', 'light');
   try { if (localStorage.getItem('cc-theme') === 'dark') { document.documentElement.setAttribute('data-theme', 'dark'); document.querySelector('meta[name="theme-color"]').setAttribute('content', '#151410'); } } catch (e) {}
 
-  // the loader must never get stuck: this runs first, on its own, before the rest of the page is parsed
-  (function(){
-    var pre = document.getElementById("preloader"), done = false;
-    if (!pre) return;
-    function hide(){
-      if (done) return; done = true;
-      pre.className += " is-hidden";
-      setTimeout(function(){ if (pre.parentNode) pre.parentNode.removeChild(pre); }, 600);
-    }
-    window.addEventListener("load", hide);
-    setTimeout(hide, 7000);
-  })();
+
 </script>
 
 <header class="site-header" id="siteHeader">
