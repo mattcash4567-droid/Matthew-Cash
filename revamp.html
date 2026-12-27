@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Web services case study: Webster's Waggy Tails | Matthew Cash</title>
-<meta name="claude:search" content="A videographer's case study page selling a web services package. A dog-walking business's old and new websites scroll side by side in a drag-to-compare slider while you hover, followed by the new site on a phone, the business's van wrapped in the new brand, the brand kit's logos, colours and drawn dogs, the package price and a link to the next case. Also called a portfolio case study or project page.">
+<meta name="claude:search" content="A videographer's case study page selling a web services package. A dog-walking business's old and new websites scroll side by side in a drag-to-compare slider while you hover, followed by the new site on a phone, the business's van wrapped in the new brand, its tear-off flyer on a wall, the brand kit's logos, colours and drawn dogs, the package price and a link to the next case. Also called a portfolio case study or project page.">
 <meta name="description" content="How Matthew Cash rebuilt the brand, website and van for Webster's Waggy Tails, a small-group dog walking business in Surrey, and the Web services package behind it.">
 <meta name="theme-color" content="#F8F7F3">
 <meta name="color-scheme" content="only light">
@@ -201,6 +201,11 @@
   :is(.offer .price){font-weight:500}
   /* titles: ZT Nature Medium */
   :is(.hero h1,h2:not(.label),.next-title){font-family:var(--f-display);font-weight:500;letter-spacing:-.03em;line-height:1.02;}
+
+  /* the flyer: one big shot, two smaller beneath */
+  .flyer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(10px,1.4vw,16px);margin-top:clamp(24px,3vw,40px)}
+  .flyer img{display:block;width:100%;height:auto;aspect-ratio:3 / 2;object-fit:cover;border-radius:16px;background:var(--stage)}
+  .flyer .flyer-main{grid-column:1 / -1}
 </style>
 </head>
 <body>
@@ -277,6 +282,16 @@
         </div>
         <button class="van-arrow" type="button" data-dir="1" aria-label="Next view"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 1l6 5-6 5"/></svg></button>
       </div>
+    </div>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="flyerHead">
+    <p class="label">The flyer</p>
+    <h2 id="flyerHead">A tear-off flyer for the local noticeboards.</h2>
+    <div class="flyer">
+      <img class="flyer-main" src="work/waggy-tails/flyer/flyer-wall.webp" width="1600" height="1067" loading="lazy" alt="The Webster&rsquo;s Waggy Tails flyer pasted on a concrete wall: the logo, a black Labrador in a field, the drawn dogs on purple hills, the day&rsquo;s routine, Emma&rsquo;s introduction and tear-off strips with the phone number">
+      <img src="work/waggy-tails/flyer/flyer-poster.webp" width="1200" height="800" loading="lazy" alt="The flyer pasted flat on a grey wall">
+      <img src="work/waggy-tails/flyer/flyer-sheet.webp" width="1200" height="800" loading="lazy" alt="The flyer as a single printed sheet">
     </div>
   </section>
 
